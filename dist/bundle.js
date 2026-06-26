@@ -1924,8 +1924,24 @@ function MarkdownViewerPage() {
           throw new Error(`Failed to fetch: ${response.status} ${response.statusText}`);
         }
         const text = await response.text();
-        const rendered = await marked(text);
-        const sanitized = DOMPurify.sanitize(rendered);
+        const baseUrl = res.rawUrl.replace(/\/[^/]+$/, "/");
+        const renderer = new marked.Renderer;
+        renderer.image = ({ href, title, text: text2 }) => {
+          const resolvedHref = href && !href.match(/^(https?:)?\/\//) && !href.startsWith("#") ? baseUrl + href.replace(/^\.\//, "") : href;
+          const titleAttr = title ? ` title="${title}"` : "";
+          return `<img src="${resolvedHref}" alt="${text2 || ""}"${titleAttr} />`;
+        };
+        renderer.link = ({ href, title, tokens }) => {
+          const linkText = tokens?.map((t) => t.raw || t.text || "").join("") || "";
+          const resolvedHref = href && !href.match(/^(https?:)?\/\//) && !href.startsWith("#") ? baseUrl + href.replace(/^\.\//, "") : href;
+          const titleAttr = title ? ` title="${title}"` : "";
+          return `<a href="${resolvedHref}"${titleAttr} target="_blank" rel="noopener noreferrer">${linkText}</a>`;
+        };
+        const rendered = await marked(text, { renderer });
+        const sanitized = DOMPurify.sanitize(rendered, {
+          ADD_TAGS: ["details", "summary"],
+          ALLOWED_ATTR: ["style", "align", "open", "href", "src", "alt", "title", "target", "rel", "class", "id"]
+        });
         if (!cancelled) {
           setHtml(sanitized);
         }
