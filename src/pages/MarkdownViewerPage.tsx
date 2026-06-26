@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { marked } from "marked";
+import DOMPurify from "dompurify";
 import { useRouter } from "../context/RouterContext";
 import { relatedGitHubResources } from "../data/content";
 
@@ -12,7 +13,8 @@ export function MarkdownViewerPage() {
   const resource = relatedGitHubResources.find((r) => r.id === params.id);
 
   useEffect(() => {
-    if (!resource) {
+    const res = relatedGitHubResources.find((r) => r.id === params.id);
+    if (!res) {
       setError("Resource not found.");
       setLoading(false);
       return;
@@ -24,14 +26,15 @@ export function MarkdownViewerPage() {
       setLoading(true);
       setError(null);
       try {
-        const response = await fetch(resource!.rawUrl);
+        const response = await fetch(res!.rawUrl);
         if (!response.ok) {
           throw new Error(`Failed to fetch: ${response.status} ${response.statusText}`);
         }
         const text = await response.text();
         const rendered = await marked(text);
+        const sanitized = DOMPurify.sanitize(rendered);
         if (!cancelled) {
-          setHtml(rendered);
+          setHtml(sanitized);
         }
       } catch (err: any) {
         if (!cancelled) {
@@ -48,7 +51,7 @@ export function MarkdownViewerPage() {
     return () => {
       cancelled = true;
     };
-  }, [resource]);
+  }, [params.id]);
 
   return (
     <div className="page markdown-viewer">

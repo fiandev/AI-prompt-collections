@@ -23,6 +23,7 @@ export function LinkGrid({ items, columns = 3, onItemClick }: LinkGridProps) {
             className="link-grid-item"
             onClick={() => onItemClick(item)}
             type="button"
+            role="link"
           >
             <span className="link-grid-title">{item.title}</span>
             {item.description && (
