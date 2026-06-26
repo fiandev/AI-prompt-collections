@@ -32,17 +32,19 @@ export const quickLinks: QuickLink[] = [
 ];
 
 export interface RelatedResource {
+  id: string;
   title: string;
   url: string;
+  rawUrl: string;
   description: string;
 }
 
 export const relatedGitHubResources: RelatedResource[] = [
-  { title: "Best AI image generator resources", url: "https://github.com/cliprise/best-ai-image-generator-resources", description: "tested rankings, use-case fit, and editing paths for AI image generation." },
-  { title: "Awesome GPT Image 2 prompts", url: "https://github.com/cliprise/awesome-gpt-image-2-prompts", description: "OpenAI GPT Image style prompts, text, and layout-sensitive ideas." },
-  { title: "Awesome Nano Banana Pro prompts", url: "https://github.com/cliprise/awesome-nano-banana-pro-prompts", description: "Gemini 3 Pro Image class prompts, text, and layout-heavy use cases." },
-  { title: "Awesome text-to-image AI prompts", url: "https://github.com/cliprise/awesome-text-to-image-ai-prompts", description: "structured text-to-image briefs and SEO-aware prompt patterns." },
-  { title: "Awesome AI product photography prompts", url: "https://github.com/cliprise/awesome-ai-product-photography-prompts", description: "catalog, PDP, and marketplace still image prompt paths." },
+  { id: "best-ai-image-generator-resources", title: "Best AI image generator resources", url: "https://github.com/cliprise/best-ai-image-generator-resources", rawUrl: "https://raw.githubusercontent.com/cliprise/best-ai-image-generator-resources/main/README.md", description: "tested rankings, use-case fit, and editing paths for AI image generation." },
+  { id: "awesome-gpt-image-2-prompts", title: "Awesome GPT Image 2 prompts", url: "https://github.com/cliprise/awesome-gpt-image-2-prompts", rawUrl: "https://raw.githubusercontent.com/cliprise/awesome-gpt-image-2-prompts/main/README.md", description: "OpenAI GPT Image style prompts, text, and layout-sensitive ideas." },
+  { id: "awesome-nano-banana-pro-prompts", title: "Awesome Nano Banana Pro prompts", url: "https://github.com/cliprise/awesome-nano-banana-pro-prompts", rawUrl: "https://raw.githubusercontent.com/cliprise/awesome-nano-banana-pro-prompts/main/README.md", description: "Gemini 3 Pro Image class prompts, text, and layout-heavy use cases." },
+  { id: "awesome-text-to-image-ai-prompts", title: "Awesome text-to-image AI prompts", url: "https://github.com/cliprise/awesome-text-to-image-ai-prompts", rawUrl: "https://raw.githubusercontent.com/cliprise/awesome-text-to-image-ai-prompts/main/README.md", description: "structured text-to-image briefs and SEO-aware prompt patterns." },
+  { id: "awesome-ai-product-photography-prompts", title: "Awesome AI product photography prompts", url: "https://github.com/cliprise/awesome-ai-product-photography-prompts", rawUrl: "https://raw.githubusercontent.com/cliprise/awesome-ai-product-photography-prompts/main/README.md", description: "catalog, PDP, and marketplace still image prompt paths." },
 ];
 
 export const whatThisRepositoryIs = `This repository is a curated guide for people who want to create better images with AI.

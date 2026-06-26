@@ -105,6 +105,7 @@ function matchRoute(path) {
     "/",
     "/prompts",
     "/prompts/:id",
+    "/markdown/:id",
     "/models",
     "/resources",
     "/guides",
@@ -328,10 +329,13 @@ function Navbar() {
       }, undefined, true, undefined, this),
       mobileMenuOpen && /* @__PURE__ */ jsxDEV5("div", {
         className: "mobile-menu",
-        children: /* @__PURE__ */ jsxDEV5(MobileNavLinks, {
-          onNavigate: () => setMobileMenuOpen(false)
-        }, undefined, false, undefined, this)
-      }, undefined, false, undefined, this)
+        children: [
+          /* @__PURE__ */ jsxDEV5(SearchBar, {}, undefined, false, undefined, this),
+          /* @__PURE__ */ jsxDEV5(MobileNavLinks, {
+            onNavigate: () => setMobileMenuOpen(false)
+          }, undefined, false, undefined, this)
+        ]
+      }, undefined, true, undefined, this)
     ]
   }, undefined, true, undefined, this);
 }
@@ -608,10 +612,29 @@ function Card({ title, description, tags, onClick, href, children, className = "
 
 // src/components/LinkGrid.tsx
 import { jsxDEV as jsxDEV11 } from "react/jsx-dev-runtime";
-function LinkGrid({ items, columns = 3 }) {
+function LinkGrid({ items, columns = 3, onItemClick }) {
   return /* @__PURE__ */ jsxDEV11("div", {
     className: `link-grid link-grid-${columns}`,
-    children: items.map((item) => /* @__PURE__ */ jsxDEV11("a", {
+    children: items.map((item) => onItemClick ? /* @__PURE__ */ jsxDEV11("button", {
+      className: "link-grid-item",
+      onClick: () => onItemClick(item),
+      type: "button",
+      role: "link",
+      children: [
+        /* @__PURE__ */ jsxDEV11("span", {
+          className: "link-grid-title",
+          children: item.title
+        }, undefined, false, undefined, this),
+        item.description && /* @__PURE__ */ jsxDEV11("span", {
+          className: "link-grid-desc",
+          children: item.description
+        }, undefined, false, undefined, this),
+        /* @__PURE__ */ jsxDEV11("span", {
+          className: "link-grid-arrow",
+          children: "→"
+        }, undefined, false, undefined, this)
+      ]
+    }, item.id || item.url, true, undefined, this) : /* @__PURE__ */ jsxDEV11("a", {
       href: item.url,
       target: "_blank",
       rel: "noopener noreferrer",
@@ -655,11 +678,11 @@ var quickLinks = [
   { goal: "Check plans and credits", label: "Cliprise Pricing", url: "https://www.cliprise.app/pricing" }
 ];
 var relatedGitHubResources = [
-  { title: "Best AI image generator resources", url: "https://github.com/cliprise/best-ai-image-generator-resources", description: "tested rankings, use-case fit, and editing paths for AI image generation." },
-  { title: "Awesome GPT Image 2 prompts", url: "https://github.com/cliprise/awesome-gpt-image-2-prompts", description: "OpenAI GPT Image style prompts, text, and layout-sensitive ideas." },
-  { title: "Awesome Nano Banana Pro prompts", url: "https://github.com/cliprise/awesome-nano-banana-pro-prompts", description: "Gemini 3 Pro Image class prompts, text, and layout-heavy use cases." },
-  { title: "Awesome text-to-image AI prompts", url: "https://github.com/cliprise/awesome-text-to-image-ai-prompts", description: "structured text-to-image briefs and SEO-aware prompt patterns." },
-  { title: "Awesome AI product photography prompts", url: "https://github.com/cliprise/awesome-ai-product-photography-prompts", description: "catalog, PDP, and marketplace still image prompt paths." }
+  { id: "best-ai-image-generator-resources", title: "Best AI image generator resources", url: "https://github.com/cliprise/best-ai-image-generator-resources", rawUrl: "https://raw.githubusercontent.com/cliprise/best-ai-image-generator-resources/main/README.md", description: "tested rankings, use-case fit, and editing paths for AI image generation." },
+  { id: "awesome-gpt-image-2-prompts", title: "Awesome GPT Image 2 prompts", url: "https://github.com/cliprise/awesome-gpt-image-2-prompts", rawUrl: "https://raw.githubusercontent.com/cliprise/awesome-gpt-image-2-prompts/main/README.md", description: "OpenAI GPT Image style prompts, text, and layout-sensitive ideas." },
+  { id: "awesome-nano-banana-pro-prompts", title: "Awesome Nano Banana Pro prompts", url: "https://github.com/cliprise/awesome-nano-banana-pro-prompts", rawUrl: "https://raw.githubusercontent.com/cliprise/awesome-nano-banana-pro-prompts/main/README.md", description: "Gemini 3 Pro Image class prompts, text, and layout-heavy use cases." },
+  { id: "awesome-text-to-image-ai-prompts", title: "Awesome text-to-image AI prompts", url: "https://github.com/cliprise/awesome-text-to-image-ai-prompts", rawUrl: "https://raw.githubusercontent.com/cliprise/awesome-text-to-image-ai-prompts/main/README.md", description: "structured text-to-image briefs and SEO-aware prompt patterns." },
+  { id: "awesome-ai-product-photography-prompts", title: "Awesome AI product photography prompts", url: "https://github.com/cliprise/awesome-ai-product-photography-prompts", rawUrl: "https://raw.githubusercontent.com/cliprise/awesome-ai-product-photography-prompts/main/README.md", description: "catalog, PDP, and marketplace still image prompt paths." }
 ];
 var whatThisRepositoryIs = `This repository is a curated guide for people who want to create better images with AI.
 
@@ -1068,11 +1091,13 @@ function HomePage() {
           }, undefined, false, undefined, this),
           /* @__PURE__ */ jsxDEV12(LinkGrid, {
             items: relatedGitHubResources.map((r) => ({
+              id: r.id,
               title: r.title,
               url: r.url,
               description: r.description
             })),
-            columns: 2
+            columns: 2,
+            onItemClick: (item) => navigate(`/markdown/${item.id}`)
           }, undefined, false, undefined, this)
         ]
       }, undefined, true, undefined, this)
@@ -1871,35 +1896,147 @@ function UseCasesPage() {
   }, undefined, true, undefined, this);
 }
 
-// src/App.tsx
+// src/pages/MarkdownViewerPage.tsx
+import { useEffect as useEffect7, useState as useState11 } from "react";
+import { marked } from "marked";
+import DOMPurify from "dompurify";
 import { jsxDEV as jsxDEV21 } from "react/jsx-dev-runtime";
+function MarkdownViewerPage() {
+  const { params, navigate } = useRouter();
+  const [html, setHtml] = useState11("");
+  const [loading, setLoading] = useState11(true);
+  const [error, setError] = useState11(null);
+  const resource = relatedGitHubResources.find((r) => r.id === params.id);
+  useEffect7(() => {
+    const res = relatedGitHubResources.find((r) => r.id === params.id);
+    if (!res) {
+      setError("Resource not found.");
+      setLoading(false);
+      return;
+    }
+    let cancelled = false;
+    async function fetchMarkdown() {
+      setLoading(true);
+      setError(null);
+      try {
+        const response = await fetch(res.rawUrl);
+        if (!response.ok) {
+          throw new Error(`Failed to fetch: ${response.status} ${response.statusText}`);
+        }
+        const text = await response.text();
+        const baseUrl = res.rawUrl.replace(/\/[^/]+$/, "/");
+        const renderer = new marked.Renderer;
+        renderer.image = ({ href, title, text: text2 }) => {
+          const resolvedHref = href && !href.match(/^(https?:)?\/\//) && !href.startsWith("#") ? baseUrl + href.replace(/^\.\//, "") : href;
+          const titleAttr = title ? ` title="${title}"` : "";
+          return `<img src="${resolvedHref}" alt="${text2 || ""}"${titleAttr} />`;
+        };
+        renderer.link = ({ href, title, tokens }) => {
+          const linkText = tokens?.map((t) => t.raw || t.text || "").join("") || "";
+          const resolvedHref = href && !href.match(/^(https?:)?\/\//) && !href.startsWith("#") ? baseUrl + href.replace(/^\.\//, "") : href;
+          const titleAttr = title ? ` title="${title}"` : "";
+          return `<a href="${resolvedHref}"${titleAttr} target="_blank" rel="noopener noreferrer">${linkText}</a>`;
+        };
+        const rendered = await marked(text, { renderer });
+        const sanitized = DOMPurify.sanitize(rendered, {
+          ADD_TAGS: ["details", "summary"],
+          ALLOWED_ATTR: ["style", "align", "open", "href", "src", "alt", "title", "target", "rel", "class", "id"]
+        });
+        if (!cancelled) {
+          setHtml(sanitized);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError(err.message || "Failed to load markdown content.");
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    }
+    fetchMarkdown();
+    return () => {
+      cancelled = true;
+    };
+  }, [params.id]);
+  return /* @__PURE__ */ jsxDEV21("div", {
+    className: "page markdown-viewer",
+    children: [
+      /* @__PURE__ */ jsxDEV21("button", {
+        className: "btn btn-secondary markdown-back-btn",
+        onClick: () => navigate("/"),
+        children: "← Back"
+      }, undefined, false, undefined, this),
+      resource && /* @__PURE__ */ jsxDEV21("h1", {
+        className: "markdown-viewer-title",
+        children: resource.title
+      }, undefined, false, undefined, this),
+      loading && /* @__PURE__ */ jsxDEV21("div", {
+        className: "markdown-loading",
+        children: [
+          /* @__PURE__ */ jsxDEV21("div", {
+            className: "spinner"
+          }, undefined, false, undefined, this),
+          /* @__PURE__ */ jsxDEV21("p", {
+            children: "Loading content..."
+          }, undefined, false, undefined, this)
+        ]
+      }, undefined, true, undefined, this),
+      error && /* @__PURE__ */ jsxDEV21("div", {
+        className: "markdown-error",
+        children: [
+          /* @__PURE__ */ jsxDEV21("p", {
+            children: error
+          }, undefined, false, undefined, this),
+          resource && /* @__PURE__ */ jsxDEV21("a", {
+            href: resource.url,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            className: "btn btn-primary",
+            children: "View on GitHub"
+          }, undefined, false, undefined, this)
+        ]
+      }, undefined, true, undefined, this),
+      !loading && !error && /* @__PURE__ */ jsxDEV21("div", {
+        className: "markdown-content",
+        dangerouslySetInnerHTML: { __html: html }
+      }, undefined, false, undefined, this)
+    ]
+  }, undefined, true, undefined, this);
+}
+
+// src/App.tsx
+import { jsxDEV as jsxDEV22 } from "react/jsx-dev-runtime";
 function RouteRenderer() {
   const { currentPath } = useRouter();
   const page = useMemo6(() => {
     if (currentPath === "/")
-      return /* @__PURE__ */ jsxDEV21(HomePage, {}, undefined, false, undefined, this);
+      return /* @__PURE__ */ jsxDEV22(HomePage, {}, undefined, false, undefined, this);
     if (currentPath === "/prompts")
-      return /* @__PURE__ */ jsxDEV21(PromptsPage, {}, undefined, false, undefined, this);
+      return /* @__PURE__ */ jsxDEV22(PromptsPage, {}, undefined, false, undefined, this);
     if (currentPath.startsWith("/prompts/"))
-      return /* @__PURE__ */ jsxDEV21(PromptDetailPage, {}, undefined, false, undefined, this);
+      return /* @__PURE__ */ jsxDEV22(PromptDetailPage, {}, undefined, false, undefined, this);
+    if (currentPath.startsWith("/markdown/"))
+      return /* @__PURE__ */ jsxDEV22(MarkdownViewerPage, {}, undefined, false, undefined, this);
     if (currentPath === "/models")
-      return /* @__PURE__ */ jsxDEV21(ModelsPage, {}, undefined, false, undefined, this);
+      return /* @__PURE__ */ jsxDEV22(ModelsPage, {}, undefined, false, undefined, this);
     if (currentPath === "/resources")
-      return /* @__PURE__ */ jsxDEV21(ResourcesPage, {}, undefined, false, undefined, this);
+      return /* @__PURE__ */ jsxDEV22(ResourcesPage, {}, undefined, false, undefined, this);
     if (currentPath === "/guides")
-      return /* @__PURE__ */ jsxDEV21(GuidesPage, {}, undefined, false, undefined, this);
+      return /* @__PURE__ */ jsxDEV22(GuidesPage, {}, undefined, false, undefined, this);
     if (currentPath === "/use-cases")
-      return /* @__PURE__ */ jsxDEV21(UseCasesPage, {}, undefined, false, undefined, this);
-    return /* @__PURE__ */ jsxDEV21(HomePage, {}, undefined, false, undefined, this);
+      return /* @__PURE__ */ jsxDEV22(UseCasesPage, {}, undefined, false, undefined, this);
+    return /* @__PURE__ */ jsxDEV22(HomePage, {}, undefined, false, undefined, this);
   }, [currentPath]);
   return page;
 }
 function App() {
-  return /* @__PURE__ */ jsxDEV21(ThemeProvider, {
-    children: /* @__PURE__ */ jsxDEV21(SearchProvider, {
-      children: /* @__PURE__ */ jsxDEV21(RouterProvider, {
-        children: /* @__PURE__ */ jsxDEV21(Layout, {
-          children: /* @__PURE__ */ jsxDEV21(RouteRenderer, {}, undefined, false, undefined, this)
+  return /* @__PURE__ */ jsxDEV22(ThemeProvider, {
+    children: /* @__PURE__ */ jsxDEV22(SearchProvider, {
+      children: /* @__PURE__ */ jsxDEV22(RouterProvider, {
+        children: /* @__PURE__ */ jsxDEV22(Layout, {
+          children: /* @__PURE__ */ jsxDEV22(RouteRenderer, {}, undefined, false, undefined, this)
         }, undefined, false, undefined, this)
       }, undefined, false, undefined, this)
     }, undefined, false, undefined, this)
@@ -1907,10 +2044,10 @@ function App() {
 }
 
 // src/main.tsx
-import { jsxDEV as jsxDEV22 } from "react/jsx-dev-runtime";
+import { jsxDEV as jsxDEV23 } from "react/jsx-dev-runtime";
 var container = document.getElementById("root");
 if (!container) {
   throw new Error("Root element not found. Add a <div id='root'></div> to your HTML.");
 }
 var root = createRoot(container);
-root.render(/* @__PURE__ */ jsxDEV22(App, {}, undefined, false, undefined, this));
+root.render(/* @__PURE__ */ jsxDEV23(App, {}, undefined, false, undefined, this));

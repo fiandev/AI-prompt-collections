@@ -57,6 +57,7 @@ export function Navbar() {
 
       {mobileMenuOpen && (
         <div className="mobile-menu">
+          <SearchBar />
           <MobileNavLinks onNavigate={() => setMobileMenuOpen(false)} />
         </div>
       )}
