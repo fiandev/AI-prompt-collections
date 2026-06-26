@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useReducer } from "react";
+import React, { useState, useMemo, useReducer } from "react";
 import { CodeBlock } from "../components/CodeBlock";
 import {
   whyMoreThanPrompt,
@@ -60,7 +60,7 @@ export function GuidesPage() {
   const [formulaState, dispatch] = useReducer(formulaReducer, initialFormulaState);
   const [showExplanation, setShowExplanation] = useState(true);
 
-  const generatedPrompt = useCallback(() => {
+  const generatedPrompt = useMemo(() => {
     const parts = [
       formulaState.subject,
       formulaState.environment ? `in ${formulaState.environment}` : "",
@@ -156,10 +156,10 @@ export function GuidesPage() {
           </button>
         </div>
 
-        {generatedPrompt().length > 1 && (
+        {generatedPrompt.length > 1 && (
           <div className="formula-result">
             <h3>Your Generated Prompt</h3>
-            <CodeBlock code={generatedPrompt()} />
+            <CodeBlock code={generatedPrompt} />
           </div>
         )}
       </section>

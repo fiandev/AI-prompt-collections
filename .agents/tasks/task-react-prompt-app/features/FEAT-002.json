@@ -1,0 +1,27 @@
+{
+  "id": "FEAT-002",
+  "type": "fix",
+  "description": "Post-review fixes: fix stale closure in SearchContext, fix ineffective memoization in GuidesPage, wire useLocalStorage into ThemeContext, add dist/ to .gitignore, wire Modal component into PromptsPage.",
+  "status": "in_progress",
+  "steps": [
+    "Step 1: Fix stale closure in SearchContext - add setActiveCategory to useMemo dependency array",
+    "Step 2: Fix ineffective memoization in GuidesPage - change useCallback to useMemo for generatedPrompt",
+    "Step 3: Wire useLocalStorage hook into ThemeContext to replace inline localStorage calls",
+    "Step 4: Add dist/ to .gitignore (without removing already-committed files)",
+    "Step 5: Wire Modal component into PromptsPage to show prompt details in a modal"
+  ],
+  "acceptance_criteria": [
+    "SearchContext useMemo dependency array includes setActiveCategory",
+    "GuidesPage uses useMemo for generatedPrompt instead of useCallback",
+    "ThemeContext uses useLocalStorage hook instead of manual localStorage calls",
+    "dist/ is listed in .gitignore",
+    "Modal component is rendered in PromptsPage for quick prompt preview",
+    "Build succeeds with bun build"
+  ],
+  "verification": [
+    "Run bun build to confirm no compilation errors",
+    "Check that all fixes are applied correctly"
+  ],
+  "blocked_reason": null,
+  "findings": null
+}

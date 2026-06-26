@@ -19,7 +19,7 @@ export function SearchProvider({ children }: { children: React.ReactNode }) {
 
   const value = useMemo(
     () => ({ query, setQuery, activeCategory, setActiveCategory }),
-    [query, setQuery, activeCategory]
+    [query, setQuery, activeCategory, setActiveCategory]
   );
 
   return (

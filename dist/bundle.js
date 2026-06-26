@@ -2,29 +2,65 @@
 import { createRoot } from "react-dom/client";
 
 // src/App.tsx
-import { useMemo as useMemo5 } from "react";
+import { useMemo as useMemo6 } from "react";
 
 // src/context/ThemeContext.tsx
-import { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { createContext, useContext, useEffect as useEffect2, useCallback as useCallback2 } from "react";
+
+// src/hooks/useLocalStorage.ts
+import { useState, useEffect, useCallback } from "react";
+function useLocalStorage(key, initialValue) {
+  const [storedValue, setStoredValue] = useState(() => {
+    try {
+      const item = window.localStorage.getItem(key);
+      return item ? JSON.parse(item) : initialValue;
+    } catch {
+      return initialValue;
+    }
+  });
+  const setValue = useCallback((value) => {
+    setStoredValue((prev) => {
+      const valueToStore = value instanceof Function ? value(prev) : value;
+      try {
+        window.localStorage.setItem(key, JSON.stringify(valueToStore));
+      } catch {}
+      return valueToStore;
+    });
+  }, [key]);
+  useEffect(() => {
+    const handleStorage = (e) => {
+      if (e.key === key && e.newValue) {
+        try {
+          setStoredValue(JSON.parse(e.newValue));
+        } catch {}
+      }
+    };
+    window.addEventListener("storage", handleStorage);
+    return () => window.removeEventListener("storage", handleStorage);
+  }, [key]);
+  return [storedValue, setValue];
+}
+
+// src/context/ThemeContext.tsx
 import { jsxDEV } from "react/jsx-dev-runtime";
 var ThemeContext = createContext(undefined);
+function getInitialTheme() {
+  if (typeof window !== "undefined") {
+    const saved = localStorage.getItem("theme");
+    if (saved === "light" || saved === "dark")
+      return saved;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  return "light";
+}
 function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("theme");
-      if (saved === "light" || saved === "dark")
-        return saved;
-      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    }
-    return "light";
-  });
-  useEffect(() => {
+  const [theme, setTheme] = useLocalStorage("theme", getInitialTheme());
+  useEffect2(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
   }, [theme]);
-  const toggleTheme = useCallback(() => {
+  const toggleTheme = useCallback2(() => {
     setTheme((prev) => prev === "light" ? "dark" : "light");
-  }, []);
+  }, [setTheme]);
   return /* @__PURE__ */ jsxDEV(ThemeContext.Provider, {
     value: { theme, toggleTheme },
     children
@@ -38,16 +74,16 @@ function useTheme() {
 }
 
 // src/context/SearchContext.tsx
-import { createContext as createContext2, useContext as useContext2, useState as useState2, useMemo, useCallback as useCallback2 } from "react";
+import { createContext as createContext2, useContext as useContext2, useState as useState2, useMemo, useCallback as useCallback3 } from "react";
 import { jsxDEV as jsxDEV2 } from "react/jsx-dev-runtime";
 var SearchContext = createContext2(undefined);
 function SearchProvider({ children }) {
   const [query, setQueryState] = useState2("");
   const [activeCategory, setActiveCategory] = useState2("all");
-  const setQuery = useCallback2((q) => {
+  const setQuery = useCallback3((q) => {
     setQueryState(q);
   }, []);
-  const value = useMemo(() => ({ query, setQuery, activeCategory, setActiveCategory }), [query, setQuery, activeCategory]);
+  const value = useMemo(() => ({ query, setQuery, activeCategory, setActiveCategory }), [query, setQuery, activeCategory, setActiveCategory]);
   return /* @__PURE__ */ jsxDEV2(SearchContext.Provider, {
     value,
     children
@@ -61,7 +97,7 @@ function useSearch() {
 }
 
 // src/context/RouterContext.tsx
-import { createContext as createContext3, useContext as useContext3, useReducer, useCallback as useCallback3, useEffect as useEffect2 } from "react";
+import { createContext as createContext3, useContext as useContext3, useReducer, useCallback as useCallback4, useEffect as useEffect3 } from "react";
 import { jsxDEV as jsxDEV3 } from "react/jsx-dev-runtime";
 var RouterContext = createContext3(undefined);
 function matchRoute(path) {
@@ -111,12 +147,12 @@ function RouterProvider({ children }) {
     currentPath: initialPath,
     params: initialMatch.params
   });
-  const navigate = useCallback3((path) => {
+  const navigate = useCallback4((path) => {
     const { params } = matchRoute(path);
     window.location.hash = path;
     dispatch({ type: "NAVIGATE", path, params });
   }, []);
-  useEffect2(() => {
+  useEffect3(() => {
     const handleHashChange = () => {
       const path = window.location.hash.slice(1) || "/";
       const { params } = matchRoute(path);
@@ -141,12 +177,12 @@ function useRouter() {
 import { useState as useState3 } from "react";
 
 // src/components/SearchBar.tsx
-import { useRef, useEffect as useEffect3 } from "react";
+import { useRef, useEffect as useEffect4 } from "react";
 import { jsxDEV as jsxDEV4 } from "react/jsx-dev-runtime";
 function SearchBar() {
   const { query, setQuery } = useSearch();
   const inputRef = useRef(null);
-  useEffect3(() => {
+  useEffect4(() => {
     const handleKeyDown = (e) => {
       if (e.key === "/" && document.activeElement !== inputRef.current) {
         e.preventDefault();
@@ -1045,14 +1081,14 @@ function HomePage() {
 }
 
 // src/pages/PromptsPage.tsx
-import { useState as useState7, useCallback as useCallback5 } from "react";
+import { useState as useState7, useCallback as useCallback7 } from "react";
 
 // src/hooks/useCopyToClipboard.ts
-import { useState as useState5, useCallback as useCallback4, useRef as useRef2 } from "react";
+import { useState as useState5, useCallback as useCallback5, useRef as useRef2 } from "react";
 function useCopyToClipboard() {
   const [state, setState] = useState5({ copied: false, error: null });
   const timeoutRef = useRef2(null);
-  const copy = useCallback4(async (text) => {
+  const copy = useCallback5(async (text) => {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
     }
@@ -1118,14 +1154,73 @@ function CodeBlock({ code, language = "text" }) {
   }, undefined, true, undefined, this);
 }
 
+// src/components/Modal.tsx
+import { useEffect as useEffect5, useCallback as useCallback6, useRef as useRef3 } from "react";
+import { jsxDEV as jsxDEV14 } from "react/jsx-dev-runtime";
+function Modal({ isOpen, onClose, title, children }) {
+  const overlayRef = useRef3(null);
+  const handleKeyDown = useCallback6((e) => {
+    if (e.key === "Escape")
+      onClose();
+  }, [onClose]);
+  useEffect5(() => {
+    if (isOpen) {
+      document.addEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "hidden";
+    }
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [isOpen, handleKeyDown]);
+  if (!isOpen)
+    return null;
+  return /* @__PURE__ */ jsxDEV14("div", {
+    className: "modal-overlay",
+    ref: overlayRef,
+    onClick: (e) => {
+      if (e.target === overlayRef.current)
+        onClose();
+    },
+    children: /* @__PURE__ */ jsxDEV14("div", {
+      className: "modal-content",
+      role: "dialog",
+      "aria-modal": "true",
+      "aria-labelledby": "modal-title",
+      children: [
+        /* @__PURE__ */ jsxDEV14("div", {
+          className: "modal-header",
+          children: [
+            /* @__PURE__ */ jsxDEV14("h2", {
+              id: "modal-title",
+              className: "modal-title",
+              children: title
+            }, undefined, false, undefined, this),
+            /* @__PURE__ */ jsxDEV14("button", {
+              className: "modal-close",
+              onClick: onClose,
+              "aria-label": "Close modal",
+              children: "×"
+            }, undefined, false, undefined, this)
+          ]
+        }, undefined, true, undefined, this),
+        /* @__PURE__ */ jsxDEV14("div", {
+          className: "modal-body",
+          children
+        }, undefined, false, undefined, this)
+      ]
+    }, undefined, true, undefined, this)
+  }, undefined, false, undefined, this);
+}
+
 // src/hooks/useFilteredContent.ts
 import { useMemo as useMemo2 } from "react";
 
 // src/hooks/useDebounce.ts
-import { useState as useState6, useEffect as useEffect4 } from "react";
+import { useState as useState6, useEffect as useEffect6 } from "react";
 function useDebounce(value, delay = 300) {
   const [debouncedValue, setDebouncedValue] = useState6(value);
-  useEffect4(() => {
+  useEffect6(() => {
     const timer = setTimeout(() => {
       setDebouncedValue(value);
     }, delay);
@@ -1149,44 +1244,50 @@ function useFilteredContent(items, searchFields) {
 }
 
 // src/pages/PromptsPage.tsx
-import { jsxDEV as jsxDEV14 } from "react/jsx-dev-runtime";
+import { jsxDEV as jsxDEV15 } from "react/jsx-dev-runtime";
 function PromptsPage() {
   const { navigate } = useRouter();
   const [expandedId, setExpandedId] = useState7(null);
-  const searchFields = useCallback5((item) => [item.title, item.prompt, ...item.bestFor], []);
+  const [modalPrompt, setModalPrompt] = useState7(null);
+  const searchFields = useCallback7((item) => [item.title, item.prompt, ...item.bestFor], []);
   const filteredPrompts = useFilteredContent(promptLibrary, searchFields);
-  return /* @__PURE__ */ jsxDEV14("div", {
+  return /* @__PURE__ */ jsxDEV15("div", {
     className: "page prompts-page",
     children: [
-      /* @__PURE__ */ jsxDEV14("h1", {
+      /* @__PURE__ */ jsxDEV15("h1", {
         className: "page-title",
         children: "Prompt Library"
       }, undefined, false, undefined, this),
-      /* @__PURE__ */ jsxDEV14("p", {
+      /* @__PURE__ */ jsxDEV15("p", {
         className: "page-subtitle",
         children: "Curated AI image generation prompts. Click to expand, copy, or view details."
       }, undefined, false, undefined, this),
-      /* @__PURE__ */ jsxDEV14("div", {
+      /* @__PURE__ */ jsxDEV15("div", {
         className: "prompts-list",
-        children: filteredPrompts.map((prompt) => /* @__PURE__ */ jsxDEV14("div", {
+        children: filteredPrompts.map((prompt) => /* @__PURE__ */ jsxDEV15("div", {
           className: "prompt-card",
           children: [
-            /* @__PURE__ */ jsxDEV14("div", {
+            /* @__PURE__ */ jsxDEV15("div", {
               className: "prompt-card-header",
               children: [
-                /* @__PURE__ */ jsxDEV14("h3", {
+                /* @__PURE__ */ jsxDEV15("h3", {
                   className: "prompt-card-title",
                   children: prompt.title
                 }, undefined, false, undefined, this),
-                /* @__PURE__ */ jsxDEV14("div", {
+                /* @__PURE__ */ jsxDEV15("div", {
                   className: "prompt-card-actions",
                   children: [
-                    /* @__PURE__ */ jsxDEV14("button", {
+                    /* @__PURE__ */ jsxDEV15("button", {
                       className: "btn btn-sm btn-secondary",
                       onClick: () => setExpandedId(expandedId === prompt.id ? null : prompt.id),
                       children: expandedId === prompt.id ? "Collapse" : "Expand"
                     }, undefined, false, undefined, this),
-                    /* @__PURE__ */ jsxDEV14("button", {
+                    /* @__PURE__ */ jsxDEV15("button", {
+                      className: "btn btn-sm btn-primary",
+                      onClick: () => setModalPrompt(prompt),
+                      children: "Quick View"
+                    }, undefined, false, undefined, this),
+                    /* @__PURE__ */ jsxDEV15("button", {
                       className: "btn btn-sm btn-primary",
                       onClick: () => navigate(`/prompts/${prompt.id}`),
                       children: "Details"
@@ -1195,21 +1296,21 @@ function PromptsPage() {
                 }, undefined, true, undefined, this)
               ]
             }, undefined, true, undefined, this),
-            expandedId === prompt.id && /* @__PURE__ */ jsxDEV14("div", {
+            expandedId === prompt.id && /* @__PURE__ */ jsxDEV15("div", {
               className: "prompt-card-body",
               children: [
-                /* @__PURE__ */ jsxDEV14(CodeBlock, {
+                /* @__PURE__ */ jsxDEV15(CodeBlock, {
                   code: prompt.prompt
                 }, undefined, false, undefined, this),
-                /* @__PURE__ */ jsxDEV14("div", {
+                /* @__PURE__ */ jsxDEV15("div", {
                   className: "prompt-card-tags",
                   children: [
-                    /* @__PURE__ */ jsxDEV14("strong", {
+                    /* @__PURE__ */ jsxDEV15("strong", {
                       children: "Best for:"
                     }, undefined, false, undefined, this),
-                    /* @__PURE__ */ jsxDEV14("div", {
+                    /* @__PURE__ */ jsxDEV15("div", {
                       className: "tags-row",
-                      children: prompt.bestFor.map((tag) => /* @__PURE__ */ jsxDEV14(Tag, {
+                      children: prompt.bestFor.map((tag) => /* @__PURE__ */ jsxDEV15(Tag, {
                         label: tag,
                         variant: "primary"
                       }, tag, false, undefined, this))
@@ -1218,7 +1319,7 @@ function PromptsPage() {
                 }, undefined, true, undefined, this)
               ]
             }, undefined, true, undefined, this),
-            expandedId !== prompt.id && /* @__PURE__ */ jsxDEV14("p", {
+            expandedId !== prompt.id && /* @__PURE__ */ jsxDEV15("p", {
               className: "prompt-card-preview",
               children: [
                 prompt.prompt.slice(0, 150),
@@ -1228,32 +1329,70 @@ function PromptsPage() {
           ]
         }, prompt.id, true, undefined, this))
       }, undefined, false, undefined, this),
-      filteredPrompts.length === 0 && /* @__PURE__ */ jsxDEV14("div", {
+      filteredPrompts.length === 0 && /* @__PURE__ */ jsxDEV15("div", {
         className: "empty-state",
-        children: /* @__PURE__ */ jsxDEV14("p", {
+        children: /* @__PURE__ */ jsxDEV15("p", {
           children: "No prompts match your search. Try different keywords."
         }, undefined, false, undefined, this)
+      }, undefined, false, undefined, this),
+      /* @__PURE__ */ jsxDEV15(Modal, {
+        isOpen: modalPrompt !== null,
+        onClose: () => setModalPrompt(null),
+        title: modalPrompt?.title ?? "",
+        children: modalPrompt && /* @__PURE__ */ jsxDEV15("div", {
+          className: "modal-prompt-detail",
+          children: [
+            /* @__PURE__ */ jsxDEV15(CodeBlock, {
+              code: modalPrompt.prompt
+            }, undefined, false, undefined, this),
+            /* @__PURE__ */ jsxDEV15("div", {
+              className: "prompt-card-tags",
+              style: { marginTop: "1rem" },
+              children: [
+                /* @__PURE__ */ jsxDEV15("strong", {
+                  children: "Best for:"
+                }, undefined, false, undefined, this),
+                /* @__PURE__ */ jsxDEV15("div", {
+                  className: "tags-row",
+                  children: modalPrompt.bestFor.map((tag) => /* @__PURE__ */ jsxDEV15(Tag, {
+                    label: tag,
+                    variant: "primary"
+                  }, tag, false, undefined, this))
+                }, undefined, false, undefined, this)
+              ]
+            }, undefined, true, undefined, this),
+            /* @__PURE__ */ jsxDEV15("button", {
+              className: "btn btn-primary",
+              style: { marginTop: "1rem" },
+              onClick: () => {
+                setModalPrompt(null);
+                navigate(`/prompts/${modalPrompt.id}`);
+              },
+              children: "View Full Details"
+            }, undefined, false, undefined, this)
+          ]
+        }, undefined, true, undefined, this)
       }, undefined, false, undefined, this)
     ]
   }, undefined, true, undefined, this);
 }
 
 // src/pages/PromptDetailPage.tsx
-import { jsxDEV as jsxDEV15 } from "react/jsx-dev-runtime";
+import { jsxDEV as jsxDEV16 } from "react/jsx-dev-runtime";
 function PromptDetailPage() {
   const { params, navigate } = useRouter();
   const prompt = promptLibrary.find((p) => p.id === params.id);
   if (!prompt) {
-    return /* @__PURE__ */ jsxDEV15("div", {
+    return /* @__PURE__ */ jsxDEV16("div", {
       className: "page",
       children: [
-        /* @__PURE__ */ jsxDEV15("h1", {
+        /* @__PURE__ */ jsxDEV16("h1", {
           children: "Prompt Not Found"
         }, undefined, false, undefined, this),
-        /* @__PURE__ */ jsxDEV15("p", {
+        /* @__PURE__ */ jsxDEV16("p", {
           children: "The prompt you are looking for does not exist."
         }, undefined, false, undefined, this),
-        /* @__PURE__ */ jsxDEV15("button", {
+        /* @__PURE__ */ jsxDEV16("button", {
           className: "btn btn-primary",
           onClick: () => navigate("/prompts"),
           children: "Back to Prompts"
@@ -1261,51 +1400,51 @@ function PromptDetailPage() {
       ]
     }, undefined, true, undefined, this);
   }
-  return /* @__PURE__ */ jsxDEV15("div", {
+  return /* @__PURE__ */ jsxDEV16("div", {
     className: "page prompt-detail-page",
     children: [
-      /* @__PURE__ */ jsxDEV15("button", {
+      /* @__PURE__ */ jsxDEV16("button", {
         className: "btn btn-ghost back-btn",
         onClick: () => navigate("/prompts"),
         children: "← Back to Prompts"
       }, undefined, false, undefined, this),
-      /* @__PURE__ */ jsxDEV15("h1", {
+      /* @__PURE__ */ jsxDEV16("h1", {
         className: "page-title",
         children: prompt.title
       }, undefined, false, undefined, this),
-      /* @__PURE__ */ jsxDEV15("section", {
+      /* @__PURE__ */ jsxDEV16("section", {
         className: "section",
         children: [
-          /* @__PURE__ */ jsxDEV15("h2", {
+          /* @__PURE__ */ jsxDEV16("h2", {
             children: "Prompt"
           }, undefined, false, undefined, this),
-          /* @__PURE__ */ jsxDEV15(CodeBlock, {
+          /* @__PURE__ */ jsxDEV16(CodeBlock, {
             code: prompt.prompt
           }, undefined, false, undefined, this)
         ]
       }, undefined, true, undefined, this),
-      /* @__PURE__ */ jsxDEV15("section", {
+      /* @__PURE__ */ jsxDEV16("section", {
         className: "section",
         children: [
-          /* @__PURE__ */ jsxDEV15("h2", {
+          /* @__PURE__ */ jsxDEV16("h2", {
             children: "Best For"
           }, undefined, false, undefined, this),
-          /* @__PURE__ */ jsxDEV15("div", {
+          /* @__PURE__ */ jsxDEV16("div", {
             className: "tags-row",
-            children: prompt.bestFor.map((tag) => /* @__PURE__ */ jsxDEV15(Tag, {
+            children: prompt.bestFor.map((tag) => /* @__PURE__ */ jsxDEV16(Tag, {
               label: tag,
               variant: "primary"
             }, tag, false, undefined, this))
           }, undefined, false, undefined, this)
         ]
       }, undefined, true, undefined, this),
-      /* @__PURE__ */ jsxDEV15("section", {
+      /* @__PURE__ */ jsxDEV16("section", {
         className: "section",
         children: [
-          /* @__PURE__ */ jsxDEV15("h2", {
+          /* @__PURE__ */ jsxDEV16("h2", {
             children: "Related Resources"
           }, undefined, false, undefined, this),
-          /* @__PURE__ */ jsxDEV15(LinkGrid, {
+          /* @__PURE__ */ jsxDEV16(LinkGrid, {
             items: prompt.relatedResources,
             columns: 2
           }, undefined, false, undefined, this)
@@ -1316,29 +1455,29 @@ function PromptDetailPage() {
 }
 
 // src/pages/ModelsPage.tsx
-import { useState as useState8, useCallback as useCallback6 } from "react";
-import { jsxDEV as jsxDEV16 } from "react/jsx-dev-runtime";
+import { useState as useState8, useCallback as useCallback8 } from "react";
+import { jsxDEV as jsxDEV17 } from "react/jsx-dev-runtime";
 function ModelsPage() {
   const [activeTab, setActiveTab] = useState8("image");
-  const searchFields = useCallback6((item) => [item.name], []);
+  const searchFields = useCallback8((item) => [item.name], []);
   const filteredImageModels = useFilteredContent(imageModels, searchFields);
   const filteredVideoModels = useFilteredContent(videoModels, searchFields);
   const models = activeTab === "image" ? filteredImageModels : filteredVideoModels;
-  return /* @__PURE__ */ jsxDEV16("div", {
+  return /* @__PURE__ */ jsxDEV17("div", {
     className: "page models-page",
     children: [
-      /* @__PURE__ */ jsxDEV16("h1", {
+      /* @__PURE__ */ jsxDEV17("h1", {
         className: "page-title",
         children: "AI Models"
       }, undefined, false, undefined, this),
-      /* @__PURE__ */ jsxDEV16("p", {
+      /* @__PURE__ */ jsxDEV17("p", {
         className: "page-subtitle",
         children: "Explore image generation, editing, and video models available on Cliprise."
       }, undefined, false, undefined, this),
-      /* @__PURE__ */ jsxDEV16("div", {
+      /* @__PURE__ */ jsxDEV17("div", {
         className: "tabs",
         children: [
-          /* @__PURE__ */ jsxDEV16("button", {
+          /* @__PURE__ */ jsxDEV17("button", {
             className: `tab ${activeTab === "image" ? "tab-active" : ""}`,
             onClick: () => setActiveTab("image"),
             children: [
@@ -1347,7 +1486,7 @@ function ModelsPage() {
               ")"
             ]
           }, undefined, true, undefined, this),
-          /* @__PURE__ */ jsxDEV16("button", {
+          /* @__PURE__ */ jsxDEV17("button", {
             className: `tab ${activeTab === "video" ? "tab-active" : ""}`,
             onClick: () => setActiveTab("video"),
             children: [
@@ -1358,21 +1497,21 @@ function ModelsPage() {
           }, undefined, true, undefined, this)
         ]
       }, undefined, true, undefined, this),
-      /* @__PURE__ */ jsxDEV16("div", {
+      /* @__PURE__ */ jsxDEV17("div", {
         className: "card-grid",
-        children: models.map((model) => /* @__PURE__ */ jsxDEV16(Card, {
+        children: models.map((model) => /* @__PURE__ */ jsxDEV17(Card, {
           title: model.name,
           href: model.url,
           className: "model-card",
-          children: /* @__PURE__ */ jsxDEV16("span", {
+          children: /* @__PURE__ */ jsxDEV17("span", {
             className: "card-link-text",
             children: "View on Cliprise →"
           }, undefined, false, undefined, this)
         }, model.url, false, undefined, this))
       }, undefined, false, undefined, this),
-      models.length === 0 && /* @__PURE__ */ jsxDEV16("div", {
+      models.length === 0 && /* @__PURE__ */ jsxDEV17("div", {
         className: "empty-state",
-        children: /* @__PURE__ */ jsxDEV16("p", {
+        children: /* @__PURE__ */ jsxDEV17("p", {
           children: "No models match your search."
         }, undefined, false, undefined, this)
       }, undefined, false, undefined, this)
@@ -1381,8 +1520,8 @@ function ModelsPage() {
 }
 
 // src/pages/ResourcesPage.tsx
-import { useState as useState9, useCallback as useCallback7, useMemo as useMemo3 } from "react";
-import { jsxDEV as jsxDEV17 } from "react/jsx-dev-runtime";
+import { useState as useState9, useCallback as useCallback9, useMemo as useMemo3 } from "react";
+import { jsxDEV as jsxDEV18 } from "react/jsx-dev-runtime";
 function ResourcesPage() {
   const [openSections, setOpenSections] = useState9(new Set(["coreFeatures", "startingGuides", "bestPractices", "modelGuides", "comparisons", "workflowGuides"]));
   const { query } = useSearch();
@@ -1404,7 +1543,7 @@ function ResourcesPage() {
       items: section.items.filter((item) => item.title.toLowerCase().includes(lowerQuery))
     })).filter((section) => section.items.length > 0);
   }, [sections, debouncedQuery]);
-  const toggleSection = useCallback7((id) => {
+  const toggleSection = useCallback9((id) => {
     setOpenSections((prev) => {
       const next = new Set(prev);
       if (next.has(id)) {
@@ -1415,28 +1554,28 @@ function ResourcesPage() {
       return next;
     });
   }, []);
-  return /* @__PURE__ */ jsxDEV17("div", {
+  return /* @__PURE__ */ jsxDEV18("div", {
     className: "page resources-page",
     children: [
-      /* @__PURE__ */ jsxDEV17("h1", {
+      /* @__PURE__ */ jsxDEV18("h1", {
         className: "page-title",
         children: "Recommended Resources"
       }, undefined, false, undefined, this),
-      /* @__PURE__ */ jsxDEV17("p", {
+      /* @__PURE__ */ jsxDEV18("p", {
         className: "page-subtitle",
         children: "Curated Cliprise resources organized by category. Click sections to expand or collapse."
       }, undefined, false, undefined, this),
-      /* @__PURE__ */ jsxDEV17("div", {
+      /* @__PURE__ */ jsxDEV18("div", {
         className: "resource-sections",
-        children: filteredSections.map((section) => /* @__PURE__ */ jsxDEV17("div", {
+        children: filteredSections.map((section) => /* @__PURE__ */ jsxDEV18("div", {
           className: "resource-section",
           children: [
-            /* @__PURE__ */ jsxDEV17("button", {
+            /* @__PURE__ */ jsxDEV18("button", {
               className: "resource-section-header",
               onClick: () => toggleSection(section.id),
               "aria-expanded": openSections.has(section.id),
               children: [
-                /* @__PURE__ */ jsxDEV17("span", {
+                /* @__PURE__ */ jsxDEV18("span", {
                   className: "resource-section-title",
                   children: [
                     section.title,
@@ -1445,15 +1584,15 @@ function ResourcesPage() {
                     ")"
                   ]
                 }, undefined, true, undefined, this),
-                /* @__PURE__ */ jsxDEV17("span", {
+                /* @__PURE__ */ jsxDEV18("span", {
                   className: `chevron ${openSections.has(section.id) ? "open" : ""}`,
                   children: "▼"
                 }, undefined, false, undefined, this)
               ]
             }, undefined, true, undefined, this),
-            openSections.has(section.id) && /* @__PURE__ */ jsxDEV17("div", {
+            openSections.has(section.id) && /* @__PURE__ */ jsxDEV18("div", {
               className: "resource-section-body",
-              children: /* @__PURE__ */ jsxDEV17(LinkGrid, {
+              children: /* @__PURE__ */ jsxDEV18(LinkGrid, {
                 items: section.items,
                 columns: 2
               }, undefined, false, undefined, this)
@@ -1461,9 +1600,9 @@ function ResourcesPage() {
           ]
         }, section.id, true, undefined, this))
       }, undefined, false, undefined, this),
-      filteredSections.length === 0 && /* @__PURE__ */ jsxDEV17("div", {
+      filteredSections.length === 0 && /* @__PURE__ */ jsxDEV18("div", {
         className: "empty-state",
-        children: /* @__PURE__ */ jsxDEV17("p", {
+        children: /* @__PURE__ */ jsxDEV18("p", {
           children: "No resources match your search."
         }, undefined, false, undefined, this)
       }, undefined, false, undefined, this)
@@ -1472,8 +1611,8 @@ function ResourcesPage() {
 }
 
 // src/pages/GuidesPage.tsx
-import { useState as useState10, useCallback as useCallback8, useReducer as useReducer2 } from "react";
-import { jsxDEV as jsxDEV18 } from "react/jsx-dev-runtime";
+import { useState as useState10, useMemo as useMemo4, useReducer as useReducer2 } from "react";
+import { jsxDEV as jsxDEV19 } from "react/jsx-dev-runtime";
 var initialFormulaState = {
   subject: "",
   environment: "",
@@ -1509,7 +1648,7 @@ var formulaFields = [
 function GuidesPage() {
   const [formulaState, dispatch] = useReducer2(formulaReducer, initialFormulaState);
   const [showExplanation, setShowExplanation] = useState10(true);
-  const generatedPrompt = useCallback8(() => {
+  const generatedPrompt = useMemo4(() => {
     const parts = [
       formulaState.subject,
       formulaState.environment ? `in ${formulaState.environment}` : "",
@@ -1523,107 +1662,107 @@ function GuidesPage() {
     ].filter(Boolean);
     return parts.join(", ") + (parts.length > 0 ? "." : "");
   }, [formulaState]);
-  return /* @__PURE__ */ jsxDEV18("div", {
+  return /* @__PURE__ */ jsxDEV19("div", {
     className: "page guides-page",
     children: [
-      /* @__PURE__ */ jsxDEV18("h1", {
+      /* @__PURE__ */ jsxDEV19("h1", {
         className: "page-title",
         children: "Prompt Engineering Guides"
       }, undefined, false, undefined, this),
-      /* @__PURE__ */ jsxDEV18("p", {
+      /* @__PURE__ */ jsxDEV19("p", {
         className: "page-subtitle",
         children: "Learn why prompts work, how to structure them, and build your own."
       }, undefined, false, undefined, this),
-      /* @__PURE__ */ jsxDEV18("section", {
+      /* @__PURE__ */ jsxDEV19("section", {
         className: "section",
         children: [
-          /* @__PURE__ */ jsxDEV18("button", {
+          /* @__PURE__ */ jsxDEV19("button", {
             className: "collapsible-header",
             onClick: () => setShowExplanation(!showExplanation),
             "aria-expanded": showExplanation,
             children: [
-              /* @__PURE__ */ jsxDEV18("h2", {
+              /* @__PURE__ */ jsxDEV19("h2", {
                 children: "Why AI Image Generation Is More Than a Prompt"
               }, undefined, false, undefined, this),
-              /* @__PURE__ */ jsxDEV18("span", {
+              /* @__PURE__ */ jsxDEV19("span", {
                 className: `chevron ${showExplanation ? "open" : ""}`,
                 children: "▼"
               }, undefined, false, undefined, this)
             ]
           }, undefined, true, undefined, this),
-          showExplanation && /* @__PURE__ */ jsxDEV18("div", {
+          showExplanation && /* @__PURE__ */ jsxDEV19("div", {
             className: "content-block guide-content",
             children: whyMoreThanPrompt.split(`
 
 `).map((block, i) => {
               if (block.startsWith("```")) {
                 const code = block.replace(/```\n?/g, "").trim();
-                return /* @__PURE__ */ jsxDEV18(CodeBlock, {
+                return /* @__PURE__ */ jsxDEV19(CodeBlock, {
                   code
                 }, i, false, undefined, this);
               }
               if (block.startsWith("- ")) {
-                return /* @__PURE__ */ jsxDEV18("ul", {
+                return /* @__PURE__ */ jsxDEV19("ul", {
                   children: block.split(`
-`).map((line, j) => /* @__PURE__ */ jsxDEV18("li", {
+`).map((line, j) => /* @__PURE__ */ jsxDEV19("li", {
                     children: line.replace(/^- /, "")
                   }, j, false, undefined, this))
                 }, i, false, undefined, this);
               }
-              return /* @__PURE__ */ jsxDEV18("p", {
+              return /* @__PURE__ */ jsxDEV19("p", {
                 children: block
               }, i, false, undefined, this);
             })
           }, undefined, false, undefined, this)
         ]
       }, undefined, true, undefined, this),
-      /* @__PURE__ */ jsxDEV18("section", {
+      /* @__PURE__ */ jsxDEV19("section", {
         className: "section",
         children: [
-          /* @__PURE__ */ jsxDEV18("h2", {
+          /* @__PURE__ */ jsxDEV19("h2", {
             children: "The AI Image Prompt Formula"
           }, undefined, false, undefined, this),
-          /* @__PURE__ */ jsxDEV18(CodeBlock, {
+          /* @__PURE__ */ jsxDEV19(CodeBlock, {
             code: promptFormula
           }, undefined, false, undefined, this),
-          /* @__PURE__ */ jsxDEV18("h3", {
+          /* @__PURE__ */ jsxDEV19("h3", {
             children: "Example"
           }, undefined, false, undefined, this),
-          /* @__PURE__ */ jsxDEV18(CodeBlock, {
+          /* @__PURE__ */ jsxDEV19(CodeBlock, {
             code: promptFormulaExample
           }, undefined, false, undefined, this)
         ]
       }, undefined, true, undefined, this),
-      /* @__PURE__ */ jsxDEV18("section", {
+      /* @__PURE__ */ jsxDEV19("section", {
         className: "section",
         children: [
-          /* @__PURE__ */ jsxDEV18("h2", {
+          /* @__PURE__ */ jsxDEV19("h2", {
             children: "The Visual Brief Formula"
           }, undefined, false, undefined, this),
-          /* @__PURE__ */ jsxDEV18(CodeBlock, {
+          /* @__PURE__ */ jsxDEV19(CodeBlock, {
             code: visualBriefFormula
           }, undefined, false, undefined, this)
         ]
       }, undefined, true, undefined, this),
-      /* @__PURE__ */ jsxDEV18("section", {
+      /* @__PURE__ */ jsxDEV19("section", {
         className: "section formula-builder",
         children: [
-          /* @__PURE__ */ jsxDEV18("h2", {
+          /* @__PURE__ */ jsxDEV19("h2", {
             children: "Interactive Prompt Builder"
           }, undefined, false, undefined, this),
-          /* @__PURE__ */ jsxDEV18("p", {
+          /* @__PURE__ */ jsxDEV19("p", {
             children: "Fill in each slot below to build your own prompt using the formula."
           }, undefined, false, undefined, this),
-          /* @__PURE__ */ jsxDEV18("div", {
+          /* @__PURE__ */ jsxDEV19("div", {
             className: "formula-fields",
-            children: formulaFields.map((field) => /* @__PURE__ */ jsxDEV18("div", {
+            children: formulaFields.map((field) => /* @__PURE__ */ jsxDEV19("div", {
               className: "formula-field",
               children: [
-                /* @__PURE__ */ jsxDEV18("label", {
+                /* @__PURE__ */ jsxDEV19("label", {
                   htmlFor: `formula-${field.key}`,
                   children: field.label
                 }, undefined, false, undefined, this),
-                /* @__PURE__ */ jsxDEV18("input", {
+                /* @__PURE__ */ jsxDEV19("input", {
                   id: `formula-${field.key}`,
                   type: "text",
                   value: formulaState[field.key],
@@ -1634,22 +1773,22 @@ function GuidesPage() {
               ]
             }, field.key, true, undefined, this))
           }, undefined, false, undefined, this),
-          /* @__PURE__ */ jsxDEV18("div", {
+          /* @__PURE__ */ jsxDEV19("div", {
             className: "formula-actions",
-            children: /* @__PURE__ */ jsxDEV18("button", {
+            children: /* @__PURE__ */ jsxDEV19("button", {
               className: "btn btn-secondary",
               onClick: () => dispatch({ type: "RESET" }),
               children: "Reset"
             }, undefined, false, undefined, this)
           }, undefined, false, undefined, this),
-          generatedPrompt().length > 1 && /* @__PURE__ */ jsxDEV18("div", {
+          generatedPrompt.length > 1 && /* @__PURE__ */ jsxDEV19("div", {
             className: "formula-result",
             children: [
-              /* @__PURE__ */ jsxDEV18("h3", {
+              /* @__PURE__ */ jsxDEV19("h3", {
                 children: "Your Generated Prompt"
               }, undefined, false, undefined, this),
-              /* @__PURE__ */ jsxDEV18(CodeBlock, {
-                code: generatedPrompt()
+              /* @__PURE__ */ jsxDEV19(CodeBlock, {
+                code: generatedPrompt
               }, undefined, false, undefined, this)
             ]
           }, undefined, true, undefined, this)
@@ -1660,8 +1799,8 @@ function GuidesPage() {
 }
 
 // src/pages/UseCasesPage.tsx
-import { useMemo as useMemo4 } from "react";
-import { jsxDEV as jsxDEV19 } from "react/jsx-dev-runtime";
+import { useMemo as useMemo5 } from "react";
+import { jsxDEV as jsxDEV20 } from "react/jsx-dev-runtime";
 var useCaseIcons = {
   "AI product images": "&#128722;",
   "AI e-commerce photos": "&#128717;",
@@ -1689,42 +1828,42 @@ var useCaseIcons = {
 function UseCasesPage() {
   const { query } = useSearch();
   const debouncedQuery = useDebounce(query, 200);
-  const filteredUseCases = useMemo4(() => {
+  const filteredUseCases = useMemo5(() => {
     if (!debouncedQuery.trim())
       return useCases;
     const lower = debouncedQuery.toLowerCase();
     return useCases.filter((uc) => uc.toLowerCase().includes(lower));
   }, [debouncedQuery]);
-  return /* @__PURE__ */ jsxDEV19("div", {
+  return /* @__PURE__ */ jsxDEV20("div", {
     className: "page use-cases-page",
     children: [
-      /* @__PURE__ */ jsxDEV19("h1", {
+      /* @__PURE__ */ jsxDEV20("h1", {
         className: "page-title",
         children: "Best Use Cases for AI Image Generation"
       }, undefined, false, undefined, this),
-      /* @__PURE__ */ jsxDEV19("p", {
+      /* @__PURE__ */ jsxDEV20("p", {
         className: "page-subtitle",
         children: useCaseIntro
       }, undefined, false, undefined, this),
-      /* @__PURE__ */ jsxDEV19("div", {
+      /* @__PURE__ */ jsxDEV20("div", {
         className: "use-cases-grid",
-        children: filteredUseCases.map((useCase) => /* @__PURE__ */ jsxDEV19("div", {
+        children: filteredUseCases.map((useCase) => /* @__PURE__ */ jsxDEV20("div", {
           className: "use-case-card",
           children: [
-            /* @__PURE__ */ jsxDEV19("span", {
+            /* @__PURE__ */ jsxDEV20("span", {
               className: "use-case-icon",
               dangerouslySetInnerHTML: { __html: useCaseIcons[useCase] || "&#128640;" }
             }, undefined, false, undefined, this),
-            /* @__PURE__ */ jsxDEV19("span", {
+            /* @__PURE__ */ jsxDEV20("span", {
               className: "use-case-label",
               children: useCase
             }, undefined, false, undefined, this)
           ]
         }, useCase, true, undefined, this))
       }, undefined, false, undefined, this),
-      filteredUseCases.length === 0 && /* @__PURE__ */ jsxDEV19("div", {
+      filteredUseCases.length === 0 && /* @__PURE__ */ jsxDEV20("div", {
         className: "empty-state",
-        children: /* @__PURE__ */ jsxDEV19("p", {
+        children: /* @__PURE__ */ jsxDEV20("p", {
           children: "No use cases match your search."
         }, undefined, false, undefined, this)
       }, undefined, false, undefined, this)
@@ -1733,34 +1872,34 @@ function UseCasesPage() {
 }
 
 // src/App.tsx
-import { jsxDEV as jsxDEV20 } from "react/jsx-dev-runtime";
+import { jsxDEV as jsxDEV21 } from "react/jsx-dev-runtime";
 function RouteRenderer() {
   const { currentPath } = useRouter();
-  const page = useMemo5(() => {
+  const page = useMemo6(() => {
     if (currentPath === "/")
-      return /* @__PURE__ */ jsxDEV20(HomePage, {}, undefined, false, undefined, this);
+      return /* @__PURE__ */ jsxDEV21(HomePage, {}, undefined, false, undefined, this);
     if (currentPath === "/prompts")
-      return /* @__PURE__ */ jsxDEV20(PromptsPage, {}, undefined, false, undefined, this);
+      return /* @__PURE__ */ jsxDEV21(PromptsPage, {}, undefined, false, undefined, this);
     if (currentPath.startsWith("/prompts/"))
-      return /* @__PURE__ */ jsxDEV20(PromptDetailPage, {}, undefined, false, undefined, this);
+      return /* @__PURE__ */ jsxDEV21(PromptDetailPage, {}, undefined, false, undefined, this);
     if (currentPath === "/models")
-      return /* @__PURE__ */ jsxDEV20(ModelsPage, {}, undefined, false, undefined, this);
+      return /* @__PURE__ */ jsxDEV21(ModelsPage, {}, undefined, false, undefined, this);
     if (currentPath === "/resources")
-      return /* @__PURE__ */ jsxDEV20(ResourcesPage, {}, undefined, false, undefined, this);
+      return /* @__PURE__ */ jsxDEV21(ResourcesPage, {}, undefined, false, undefined, this);
     if (currentPath === "/guides")
-      return /* @__PURE__ */ jsxDEV20(GuidesPage, {}, undefined, false, undefined, this);
+      return /* @__PURE__ */ jsxDEV21(GuidesPage, {}, undefined, false, undefined, this);
     if (currentPath === "/use-cases")
-      return /* @__PURE__ */ jsxDEV20(UseCasesPage, {}, undefined, false, undefined, this);
-    return /* @__PURE__ */ jsxDEV20(HomePage, {}, undefined, false, undefined, this);
+      return /* @__PURE__ */ jsxDEV21(UseCasesPage, {}, undefined, false, undefined, this);
+    return /* @__PURE__ */ jsxDEV21(HomePage, {}, undefined, false, undefined, this);
   }, [currentPath]);
   return page;
 }
 function App() {
-  return /* @__PURE__ */ jsxDEV20(ThemeProvider, {
-    children: /* @__PURE__ */ jsxDEV20(SearchProvider, {
-      children: /* @__PURE__ */ jsxDEV20(RouterProvider, {
-        children: /* @__PURE__ */ jsxDEV20(Layout, {
-          children: /* @__PURE__ */ jsxDEV20(RouteRenderer, {}, undefined, false, undefined, this)
+  return /* @__PURE__ */ jsxDEV21(ThemeProvider, {
+    children: /* @__PURE__ */ jsxDEV21(SearchProvider, {
+      children: /* @__PURE__ */ jsxDEV21(RouterProvider, {
+        children: /* @__PURE__ */ jsxDEV21(Layout, {
+          children: /* @__PURE__ */ jsxDEV21(RouteRenderer, {}, undefined, false, undefined, this)
         }, undefined, false, undefined, this)
       }, undefined, false, undefined, this)
     }, undefined, false, undefined, this)
@@ -1768,10 +1907,10 @@ function App() {
 }
 
 // src/main.tsx
-import { jsxDEV as jsxDEV21 } from "react/jsx-dev-runtime";
+import { jsxDEV as jsxDEV22 } from "react/jsx-dev-runtime";
 var container = document.getElementById("root");
 if (!container) {
   throw new Error("Root element not found. Add a <div id='root'></div> to your HTML.");
 }
 var root = createRoot(container);
-root.render(/* @__PURE__ */ jsxDEV21(App, {}, undefined, false, undefined, this));
+root.render(/* @__PURE__ */ jsxDEV22(App, {}, undefined, false, undefined, this));
