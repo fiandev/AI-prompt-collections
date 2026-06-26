@@ -1,0 +1,9 @@
+{
+  "name": "ai-prompt-collections",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun run build.ts"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "project_type": "React SPA bundled with Bun, loaded via ES module importmap for React runtime",
+  "language": "TypeScript (TSX)",
+  "build_system": "Bun 1.2.14 - transpiles and bundles TSX files. React/ReactDOM loaded from CDN via importmap in HTML. No npm install possible (network blocked).",
+  "test_framework": "No test framework available (cannot install). Verification via Bun build success and TypeScript type checking.",
+  "build_command": "cd /projects/sandbox/AI-prompt-collections && bun build src/main.tsx --external react --external react-dom --external 'react-dom/client' --external 'react/jsx-runtime' --external 'react/jsx-dev-runtime' --format=esm --outfile=dist/bundle.js",
+  "test_command": "cd /projects/sandbox/AI-prompt-collections && bun build src/main.tsx --external react --external react-dom --external 'react-dom/client' --external 'react/jsx-runtime' --external 'react/jsx-dev-runtime' --format=esm --outfile=dist/bundle.js && echo 'Build successful'",
+  "verification_instructions": "1. Run bun build command to verify all TSX compiles and bundles. 2. Check dist/bundle.js is produced. 3. Verify dist/index.html references the bundle correctly.",
+  "snapshot_or_generated_files": "dist/bundle.js - produced by bun build. dist/index.html copied from public/index.html or generated.",
+  "setup_instructions": "No setup needed. Bun 1.2.14 is pre-installed. React loads from CDN at runtime.",
+  "environment_constraints": "INTEGRATIONS_ONLY network - cannot npm/yarn/pnpm/bun install from registry. React runtime loaded via esm.sh CDN importmap in the HTML (browser loads at runtime). Bun handles JSX transpilation natively without needing react installed locally.",
+  "contribution_requirements": "Commit on branch feature/react-prompt-app. All content from the AI prompt collection must be preserved - nothing removed.",
+  "key_patterns": "Bun init --react created initial scaffolding. We will replace all files. Pattern: TSX components in src/components/, hooks in src/hooks/, context in src/context/, pages in src/pages/. Build produces dist/bundle.js. HTML uses importmap for react resolution.",
+  "relevant_files": [
+    "package.json",
+    "tsconfig.json",
+    "src/main.tsx",
+    "src/App.tsx",
+    "src/pages/",
+    "src/components/",
+    "src/hooks/",
+    "src/context/",
+    "src/data/content.ts",
+    "public/index.html",
+    "dist/index.html",
+    "dist/bundle.js"
+  ],
+  "directory_structure": "src/ - all React source (components, pages, hooks, context, data). public/ - static HTML with importmap. dist/ - build output (bundle.js + index.html). Root has package.json, tsconfig.json, build scripts."
+}

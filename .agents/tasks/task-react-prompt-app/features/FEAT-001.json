@@ -1,0 +1,49 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Create the complete React application with proper project structure, all content from the AI prompt collection, interactive features, and working build pipeline. This is a single large feature because all parts are interdependent.",
+  "status": "in_progress",
+  "steps": [
+    "Step 1: Clean up the bun init scaffolding. Remove src/App.tsx, src/APITester.tsx, src/frontend.tsx, src/index.tsx, src/index.html, src/index.css, src/react.svg, src/logo.svg, README.md, bun-env.d.ts, bunfig.toml. Keep package.json and tsconfig.json (will be modified).",
+    "Step 2: Update package.json - set name to 'ai-prompt-collections', add build script that runs: bun build src/main.tsx --external react --external react-dom --external react-dom/client --external react/jsx-runtime --external react/jsx-dev-runtime --format=esm --outfile=dist/bundle.js --minify",
+    "Step 3: Update tsconfig.json - ensure jsx is 'react-jsx', jsxImportSource is not set (use default react), paths alias @/* to src/*",
+    "Step 4: Create public/index.html with: importmap that maps 'react' to https://esm.sh/react@18.3.1, 'react-dom/client' to https://esm.sh/react-dom@18.3.1/client, 'react/jsx-runtime' to https://esm.sh/react@18.3.1/jsx-runtime, 'react/jsx-dev-runtime' to https://esm.sh/react@18.3.1/jsx-dev-runtime. Include a <div id='root'></div> and <script type='module' src='bundle.js'></script>. Style with a linked CSS file or inline critical styles.",
+    "Step 5: Create src/data/content.ts - Export ALL content from the AI prompt collection as structured TypeScript data. This includes: quickLinks array, relatedResources array, promptFormula string, visualBriefFormula string, useCases array, recommendedResources object (with subcategories: coreFeatures, startingGuides, bestPractices, modelGuides, comparisons, workflowGuides), imageModels array, videoModels array, promptLibrary array (4 prompts with title, prompt text, bestFor array, relatedResources array). NOTHING from the original content may be removed.",
+    "Step 6: Create src/context/ThemeContext.tsx - useContext + useState for dark/light theme toggle. Create src/context/SearchContext.tsx - useContext + useState + useMemo for global search/filter state across all content.",
+    "Step 7: Create src/context/RouterContext.tsx - a custom client-side router using useContext, useState, and useReducer. Support routes: '/', '/prompts', '/prompts/:id', '/models', '/resources', '/guides', '/use-cases'. Expose useRouter() hook with navigate(path), currentPath, params.",
+    "Step 8: Create src/hooks/useLocalStorage.ts - persist state to localStorage. Create src/hooks/useDebounce.ts - debounce search input. Create src/hooks/useCopyToClipboard.ts - copy prompt text with feedback. Create src/hooks/useFilteredContent.ts - filter content based on search context.",
+    "Step 9: Create src/components/Layout.tsx - main layout with sidebar navigation and content area. Create src/components/Navbar.tsx - top navigation bar with theme toggle, search input, and mobile menu. Create src/components/Sidebar.tsx - collapsible sidebar with navigation links using the router. Create src/components/Footer.tsx - footer with links.",
+    "Step 10: Create src/components/SearchBar.tsx - search input component using useDebounce and SearchContext. Create src/components/Card.tsx - reusable card component with props for title, description, link, tags. Create src/components/CodeBlock.tsx - displays prompt text with syntax highlighting (basic) and copy button using useCopyToClipboard. Create src/components/LinkGrid.tsx - grid of external link cards. Create src/components/Tag.tsx - tag/badge component. Create src/components/Modal.tsx - modal dialog component for prompt details.",
+    "Step 11: Create src/pages/HomePage.tsx - landing page with hero section, quick links grid, featured prompts, and overview of what the collection is. Uses Card, LinkGrid components.",
+    "Step 12: Create src/pages/PromptsPage.tsx - displays all 4 prompts from the library with filtering. Each prompt shows in a Card with expandable CodeBlock. Create src/pages/PromptDetailPage.tsx - full prompt view with the prompt text, 'best for' tags, related resources links, and copy button.",
+    "Step 13: Create src/pages/ModelsPage.tsx - displays all image generation models and video models in a tabbed interface. Each model is a Card with link. Create src/pages/ResourcesPage.tsx - displays all recommended Cliprise resources organized by subcategory (core features, starting guides, best practices, model guides, comparisons, workflow guides). Uses collapsible sections.",
+    "Step 14: Create src/pages/GuidesPage.tsx - displays the prompt formula, visual brief formula, and 'why AI image generation is more than a prompt' educational content. Interactive formula builder that lets users fill in each slot. Create src/pages/UseCasesPage.tsx - displays all use cases in a searchable grid with icons.",
+    "Step 15: Create src/App.tsx - root component that wraps everything in ThemeProvider, SearchProvider, RouterProvider. Renders Layout with route-based page switching. Create src/main.tsx - entry point that imports App and calls createRoot().render(<App />).",
+    "Step 16: Create src/styles.css - comprehensive CSS with: CSS custom properties for theming (dark/light), responsive grid layouts, card styles, code block styles, navigation styles, animations/transitions, mobile-responsive breakpoints. Import in main.tsx or reference in HTML.",
+    "Step 17: Create a build.ts script at project root that: copies public/index.html to dist/index.html, copies src/styles.css to dist/styles.css, runs the bun build command for the bundle. Add 'build' script to package.json that runs 'bun run build.ts'.",
+    "Step 18: Run the build: 'bun run build.ts' and verify dist/bundle.js, dist/index.html, and dist/styles.css are produced without errors.",
+    "Step 19: Create the git branch 'feature/react-prompt-app' and commit all files (source + dist output)."
+  ],
+  "acceptance_criteria": [
+    "Project has proper React structure: src/components/, src/pages/, src/hooks/, src/context/, src/data/",
+    "At least 15 separate .tsx component/page files exist in src/",
+    "React hooks used: useState, useEffect, useContext, useReducer, useMemo, useCallback, useRef",
+    "Custom hooks exist in src/hooks/ (at least 3)",
+    "Context providers exist in src/context/ (at least 2)",
+    "Client-side routing implemented with multiple pages",
+    "ALL content from the AI prompt collection is present in src/data/content.ts - every link, every prompt, every model, every resource",
+    "Interactive features: search/filter, copy to clipboard, theme toggle, collapsible sections, navigation",
+    "bun build succeeds and produces dist/bundle.js",
+    "dist/index.html loads the bundle with proper importmap for React",
+    "Code is committed on branch feature/react-prompt-app"
+  ],
+  "verification": [
+    "Run: bun build src/main.tsx --external react --external react-dom --external react-dom/client --external react/jsx-runtime --external react/jsx-dev-runtime --format=esm --outfile=dist/bundle.js && echo SUCCESS",
+    "Run: find src -name '*.tsx' | wc -l (should be >= 15)",
+    "Run: grep -r 'useState\\|useEffect\\|useContext\\|useReducer\\|useMemo\\|useCallback\\|useRef' src/ | wc -l (should be many)",
+    "Run: git branch --show-current (should be feature/react-prompt-app)",
+    "Run: git log --oneline | head -5 (should show commits)"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
