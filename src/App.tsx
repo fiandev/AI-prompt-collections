@@ -10,6 +10,7 @@ import { ModelsPage } from "./pages/ModelsPage";
 import { ResourcesPage } from "./pages/ResourcesPage";
 import { GuidesPage } from "./pages/GuidesPage";
 import { UseCasesPage } from "./pages/UseCasesPage";
+import { MarkdownViewerPage } from "./pages/MarkdownViewerPage";
 
 function RouteRenderer() {
   const { currentPath } = useRouter();
@@ -18,6 +19,7 @@ function RouteRenderer() {
     if (currentPath === "/") return <HomePage />;
     if (currentPath === "/prompts") return <PromptsPage />;
     if (currentPath.startsWith("/prompts/")) return <PromptDetailPage />;
+    if (currentPath.startsWith("/markdown/")) return <MarkdownViewerPage />;
     if (currentPath === "/models") return <ModelsPage />;
     if (currentPath === "/resources") return <ResourcesPage />;
     if (currentPath === "/guides") return <GuidesPage />;

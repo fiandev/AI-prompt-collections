@@ -87,11 +87,13 @@ export function HomePage() {
         <h2 className="section-title">Related GitHub Resources</h2>
         <LinkGrid
           items={relatedGitHubResources.map((r) => ({
+            id: r.id,
             title: r.title,
             url: r.url,
             description: r.description,
           }))}
           columns={2}
+          onItemClick={(item) => navigate(`/markdown/${item.id}`)}
         />
       </section>
     </div>

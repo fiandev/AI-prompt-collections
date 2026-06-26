@@ -22,6 +22,7 @@ function matchRoute(path: string): { route: string; params: Record<string, strin
     "/",
     "/prompts",
     "/prompts/:id",
+    "/markdown/:id",
     "/models",
     "/resources",
     "/guides",
