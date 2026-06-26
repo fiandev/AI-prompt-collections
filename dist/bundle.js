@@ -328,10 +328,13 @@ function Navbar() {
       }, undefined, true, undefined, this),
       mobileMenuOpen && /* @__PURE__ */ jsxDEV5("div", {
         className: "mobile-menu",
-        children: /* @__PURE__ */ jsxDEV5(MobileNavLinks, {
-          onNavigate: () => setMobileMenuOpen(false)
-        }, undefined, false, undefined, this)
-      }, undefined, false, undefined, this)
+        children: [
+          /* @__PURE__ */ jsxDEV5(SearchBar, {}, undefined, false, undefined, this),
+          /* @__PURE__ */ jsxDEV5(MobileNavLinks, {
+            onNavigate: () => setMobileMenuOpen(false)
+          }, undefined, false, undefined, this)
+        ]
+      }, undefined, true, undefined, this)
     ]
   }, undefined, true, undefined, this);
 }
