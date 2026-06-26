@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Awesome AI Image Generator Prompts</title>
+<style>
+:root{--bg-primary:#ffffff;--bg-secondary:#f8f9fa;--bg-card:#ffffff;--bg-code:#f1f3f5;--bg-sidebar:#1a1a2e;--bg-nav:rgba(255,255,255,0.95);--text-primary:#1a1a2e;--text-secondary:#495057;--text-muted:#6c757d;--text-code:#e83e8c;--border-color:#e9ecef;--accent-primary:#6c63ff;--accent-secondary:#ff6584;--accent-gradient:linear-gradient(135deg,#6c63ff 0%,#ff6584 100%);--shadow-sm:0 2px 8px rgba(0,0,0,0.06);--shadow-md:0 4px 16px rgba(0,0,0,0.1);--shadow-lg:0 8px 32px rgba(0,0,0,0.12);--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--transition:0.3s cubic-bezier(0.4,0,0.2,1);--sidebar-width:280px;--nav-height:64px}
+[data-theme="dark"]{--bg-primary:#0d1117;--bg-secondary:#161b22;--bg-card:#1c2128;--bg-code:#21262d;--bg-nav:rgba(13,17,23,0.95);--text-primary:#e6edf3;--text-secondary:#8b949e;--text-muted:#6e7681;--text-code:#ff7eb6;--border-color:#30363d;--shadow-sm:0 2px 8px rgba(0,0,0,0.3);--shadow-md:0 4px 16px rgba(0,0,0,0.4);--shadow-lg:0 8px 32px rgba(0,0,0,0.5)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-height) + 20px)}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;background:var(--bg-primary);color:var(--text-primary);line-height:1.7;transition:background var(--transition),color var(--transition);overflow-x:hidden}
+#scroll-progress{position:fixed;top:0;left:0;height:3px;background:var(--accent-gradient);z-index:10001;transition:width 0.1s linear;width:0}
+#top-nav{position:fixed;top:0;left:0;right:0;height:var(--nav-height);background:var(--bg-nav);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:10000;transition:background var(--transition),border-color var(--transition)}
+.nav-left{display:flex;align-items:center;gap:16px}
+.nav-title{font-size:1.1rem;font-weight:700;background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+#hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px;border-radius:var(--radius-sm)}
+#hamburger span{display:block;width:22px;height:2px;background:var(--text-primary);margin:5px 0;transition:var(--transition);border-radius:2px}
+.nav-right{display:flex;align-items:center;gap:12px}
+#search-container{position:relative}
+#search-input{padding:8px 16px 8px 36px;border:1px solid var(--border-color);border-radius:20px;background:var(--bg-secondary);color:var(--text-primary);font-size:0.9rem;width:240px;transition:var(--transition);outline:none}
+#search-input:focus{border-color:var(--accent-primary);box-shadow:0 0 0 3px rgba(108,99,255,0.15);width:300px}
+#search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.85rem}
+#theme-toggle{background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:50%;width:40px;height:40px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:var(--transition);color:var(--text-primary)}
+#theme-toggle:hover{transform:rotate(30deg);border-color:var(--accent-primary)}
+#sidebar{position:fixed;top:var(--nav-height);left:0;width:var(--sidebar-width);height:calc(100vh - var(--nav-height));background:var(--bg-sidebar);overflow-y:auto;padding:20px 0;z-index:9999;transition:transform var(--transition)}
+#sidebar::-webkit-scrollbar{width:4px}
+#sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.2);border-radius:4px}
+.sidebar-label{padding:8px 20px;color:rgba(255,255,255,0.5);font-size:0.7rem;text-transform:uppercase;letter-spacing:1.5px;font-weight:600}
+#sidebar a{display:block;padding:8px 20px 8px 28px;color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.85rem;border-left:3px solid transparent;transition:var(--transition);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sidebar a:hover{color:#fff;background:rgba(255,255,255,0.05);border-left-color:var(--accent-primary)}
+#sidebar a.active{color:#fff;background:rgba(108,99,255,0.15);border-left-color:var(--accent-primary)}
+#main-content{margin-left:var(--sidebar-width);margin-top:var(--nav-height);padding:40px 48px;max-width:1100px;transition:margin var(--transition)}
+.section{margin-bottom:48px;opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.section.visible{opacity:1;transform:translateY(0)}
+.section-title{font-size:1.8rem;font-weight:800;margin-bottom:16px;background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-subtitle{font-size:1.3rem;font-weight:700;margin:24px 0 12px;color:var(--text-primary)}
+.section-desc{color:var(--text-secondary);margin-bottom:20px;font-size:1rem;line-height:1.8}
+.card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:24px;margin-bottom:16px;box-shadow:var(--shadow-sm);transition:var(--transition)}
+.card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.expandable-card{cursor:pointer}
+.card-header{display:flex;align-items:center;justify-content:space-between}
+.card-header h3{font-size:1.1rem;font-weight:600}
+.expand-icon{font-size:1.2rem;transition:transform var(--transition);color:var(--text-muted)}
+.expandable-card.expanded .expand-icon{transform:rotate(180deg)}
+.card-body{max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.4s ease;padding-top:0}
+.expandable-card.expanded .card-body{max-height:3000px;padding-top:16px}
+.code-block{position:relative;background:var(--bg-code);border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:16px 20px;margin:12px 0;font-family:'SF Mono','Fira Code',monospace;font-size:0.85rem;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--text-primary);transition:var(--transition)}
+.copy-btn{position:absolute;top:8px;right:8px;background:var(--accent-primary);color:white;border:none;border-radius:6px;padding:4px 10px;font-size:0.75rem;cursor:pointer;opacity:0;transition:var(--transition)}
+.code-block:hover .copy-btn{opacity:1}
+.copy-btn.copied{background:#28a745;animation:pulse 0.3s ease}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+.table-container{overflow-x:auto;margin:16px 0;border-radius:var(--radius-md);border:1px solid var(--border-color)}
+table{width:100%;border-collapse:collapse;font-size:0.9rem}
+th{background:var(--bg-secondary);padding:12px 16px;text-align:left;font-weight:600;border-bottom:2px solid var(--border-color)}
+td{padding:10px 16px;border-bottom:1px solid var(--border-color)}
+tr:hover td{background:var(--bg-secondary)}
+table a,a.resource-link{color:var(--accent-primary);text-decoration:none;font-weight:500}
+table a:hover,a.resource-link:hover{text-decoration:underline}
+.link-list{list-style:none;padding:0}
+.link-list li{padding:8px 0;border-bottom:1px solid var(--border-color)}
+.link-list li:last-child{border-bottom:none}
+.link-list a{color:var(--accent-primary);text-decoration:none;font-weight:500;transition:var(--transition)}
+.link-list a:hover{color:var(--accent-secondary);text-decoration:underline}
+.link-desc{color:var(--text-secondary);font-size:0.85rem;margin-left:4px}
+.bullet-list{padding-left:20px;margin:12px 0}
+.bullet-list li{padding:4px 0;color:var(--text-secondary)}
+.tags-grid{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tag{background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:20px;padding:6px 14px;font-size:0.82rem;color:var(--text-secondary);transition:var(--transition);cursor:default}
+.tag:hover{background:var(--accent-primary);color:white;border-color:var(--accent-primary);transform:translateY(-1px)}
+.tabs-container{margin:20px 0}
+.tabs-header{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid var(--border-color);margin-bottom:20px}
+.tab-btn{padding:10px 18px;border:none;background:none;color:var(--text-muted);font-size:0.9rem;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:var(--transition)}
+.tab-btn:hover{color:var(--text-primary)}
+.tab-btn.active{color:var(--accent-primary);border-bottom-color:var(--accent-primary)}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadeIn 0.3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+#brief-builder{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:32px;box-shadow:var(--shadow-md)}
+.builder-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.builder-field label{display:block;font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-muted);margin-bottom:6px}
+.builder-field select,.builder-field input{width:100%;padding:10px 14px;border:1px solid var(--border-color);border-radius:var(--radius-sm);background:var(--bg-secondary);color:var(--text-primary);font-size:0.9rem;transition:var(--transition);outline:none}
+.builder-field select:focus,.builder-field input:focus{border-color:var(--accent-primary);box-shadow:0 0 0 3px rgba(108,99,255,0.1)}
+#generated-prompt{background:var(--bg-code);border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:16px;min-height:80px;font-family:'SF Mono',monospace;font-size:0.85rem;line-height:1.6;color:var(--text-primary);white-space:pre-wrap;margin-top:16px}
+#generate-btn{background:var(--accent-gradient);color:white;border:none;border-radius:var(--radius-sm);padding:12px 28px;font-size:0.95rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+#generate-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+#copy-generated{margin-left:12px;background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:12px 20px;font-size:0.9rem;cursor:pointer;color:var(--text-primary);transition:var(--transition)}
+#copy-generated:hover{border-color:var(--accent-primary)}
+#back-to-top{position:fixed;bottom:30px;right:30px;width:48px;height:48px;border-radius:50%;background:var(--accent-gradient);color:white;border:none;font-size:1.3rem;cursor:pointer;opacity:0;transform:translateY(20px);transition:var(--transition);z-index:9998;box-shadow:var(--shadow-md)}
+#back-to-top.visible{opacity:1;transform:translateY(0)}
+#back-to-top:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.blockquote{border-left:4px solid var(--accent-primary);padding:16px 20px;background:var(--bg-secondary);border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:16px 0;font-style:italic;color:var(--text-secondary)}
+.blockquote a{color:var(--accent-primary);text-decoration:none}
+.blockquote a:hover{text-decoration:underline}
+#hero{text-align:center;padding:60px 0 40px}
+#hero h1{font-size:2.2rem;font-weight:800;background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:20px;line-height:1.3}
+.hero-desc{font-size:1.05rem;color:var(--text-secondary);max-width:800px;margin:0 auto 16px;line-height:1.8}
+.search-highlight{background:rgba(108,99,255,0.2);border-radius:2px;padding:0 2px}
+.search-hidden{display:none!important}
+#no-results{display:none;text-align:center;padding:60px 20px;color:var(--text-muted);font-size:1.1rem}
+#sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9998}
+#sidebar-overlay.visible{display:block}
+.best-for-list{margin:12px 0;padding-left:20px}
+.best-for-list li{padding:3px 0;color:var(--text-secondary);font-size:0.9rem}
+.prompt-resources{margin-top:12px}
+.prompt-resources strong{font-size:0.85rem;color:var(--text-muted)}
+.prompt-resources ul{list-style:none;padding:0;margin-top:6px}
+.prompt-resources li{padding:3px 0}
+.prompt-resources a{color:var(--accent-primary);text-decoration:none;font-size:0.9rem}
+.prompt-resources a:hover{text-decoration:underline}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+@media(max-width:1024px){#main-content{margin-left:0;padding:30px 24px}#sidebar{transform:translateX(-100%)}#sidebar.open{transform:translateX(0);box-shadow:var(--shadow-lg)}#hamburger{display:block}#search-input{width:180px}#search-input:focus{width:220px}}
+@media(max-width:768px){#hero h1{font-size:1.6rem}.section-title{font-size:1.4rem}.builder-grid{grid-template-columns:1fr}#search-input{width:140px}#search-input:focus{width:180px}.nav-title{display:none}.tabs-header{gap:0}.tab-btn{padding:8px 10px;font-size:0.8rem}}
+@media(max-width:480px){#main-content{padding:20px 16px}.card{padding:16px}#brief-builder{padding:20px}#search-input{width:120px}}
+</style>
+</head>
+<body>
+<div id="scroll-progress"></div>
+<nav id="top-nav">
+<div class="nav-left">
+<button id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+<span class="nav-title">AI Image Prompts</span>
+</div>
+<div class="nav-right">
+<div id="search-container">
+<span id="search-icon">&#128269;</span>
+<input type="text" id="search-input" placeholder="Search content..." aria-label="Search">
+</div>
+<button id="theme-toggle" aria-label="Toggle theme">&#9790;</button>
+</div>
+</nav>
+<div id="sidebar-overlay"></div>
+<aside id="sidebar">
+<div class="sidebar-label">Navigation</div>
+<a href="#hero">Home</a>
+<a href="#quick-links">Quick Links</a>
+<a href="#related-resources">Related Resources</a>
+<a href="#what-this-is">What This Repository Is</a>
+<a href="#why-more-than-prompt">Why More Than a Prompt</a>
+<a href="#prompt-formula">Prompt Formula</a>
+<a href="#visual-brief">Visual Brief Formula</a>
+<a href="#best-use-cases">Best Use Cases</a>
+<a href="#recommended-resources">Recommended Resources</a>
+<a href="#model-pages">Model Pages</a>
+<a href="#prompt-library">Prompt Library</a>
+<a href="#brief-builder-section">Brief Builder</a>
+</aside>
+<main id="main-content">
+
+<!-- HERO SECTION -->
+<section id="hero" class="section">
+<h1>Awesome AI Image Generator Prompts, Text-to-Image Workflows and AI Image Editing Guide</h1>
+<p class="hero-desc">A practical, SEO-friendly and creator-focused collection of <strong>AI image generator prompts</strong>, <strong>text-to-image workflows</strong>, <strong>AI photo editor ideas</strong>, <strong>AI art prompts</strong>, <strong>AI logo generator workflows</strong>, <strong>AI profile picture prompts</strong>, <strong>AI product image prompts</strong>, and <strong>image editing checklists</strong> for creators, marketers, designers, e-commerce sellers and agencies.</p>
+<p class="hero-desc">This repository is designed for people searching for better ways to create, edit and polish images with AI using terms like <strong>creating AI images</strong>, <strong>AI image generator from text</strong>, <strong>text to image AI</strong>, <strong>AI photo editor</strong>, <strong>AI image editor</strong>, <strong>AI picture editor</strong>, <strong>free AI image editor</strong>, <strong>AI art generator</strong>, <strong>AI logo maker</strong>, <strong>AI realistic image generator</strong>, <strong>AI character image generator</strong>, <strong>AI profile picture generator</strong>, and <strong>AI image generation workflows</strong>.</p>
+<div class="blockquote">This is an educational prompt and workflow resource. It is not an official page of any third-party model provider. For real generation, editing, model access, credits, templates and production workflows, visit <a href="https://www.cliprise.app/" target="_blank">Cliprise</a>.</div>
+</section>
+
+<!-- QUICK LINKS -->
+<section id="quick-links" class="section">
+<h2 class="section-title">Quick Links</h2>
+<div class="table-container">
+<table>
+<thead><tr><th>Goal</th><th>Cliprise Resource</th></tr></thead>
+<tbody>
+<tr><td>Generate images with AI</td><td><a href="https://www.cliprise.app/features/ai-image-generator" target="_blank">AI Image Generator</a></td></tr>
+<tr><td>Create AI art</td><td><a href="https://www.cliprise.app/features/ai-art-generator" target="_blank">AI Art Generator</a></td></tr>
+<tr><td>Edit photos and generated images</td><td><a href="https://www.cliprise.app/features/pro-image-editor" target="_blank">Pro Image Editor</a></td></tr>
+<tr><td>Remove backgrounds</td><td><a href="https://www.cliprise.app/features/ai-background-remover" target="_blank">AI Background Remover</a></td></tr>
+<tr><td>Create logos and brand concepts</td><td><a href="https://www.cliprise.app/features/ai-logo-generator" target="_blank">AI Logo Generator</a></td></tr>
+<tr><td>Upscale images</td><td><a href="https://www.cliprise.app/features/universal-upscaler" target="_blank">Universal Upscaler</a></td></tr>
+<tr><td>Explore visual styles</td><td><a href="https://www.cliprise.app/features/styles" target="_blank">Styles</a></td></tr>
+<tr><td>Compare models</td><td><a href="https://www.cliprise.app/models" target="_blank">Cliprise Models</a></td></tr>
+<tr><td>Learn AI image workflows</td><td><a href="https://www.cliprise.app/learn" target="_blank">Cliprise Learn</a></td></tr>
+<tr><td>Try free creative utilities</td><td><a href="https://www.cliprise.app/free-tools" target="_blank">Cliprise Free Tools</a></td></tr>
+<tr><td>Check plans and credits</td><td><a href="https://www.cliprise.app/pricing" target="_blank">Cliprise Pricing</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- RELATED RESOURCES -->
+<section id="related-resources" class="section">
+<h2 class="section-title">Related Cliprise GitHub Resources</h2>
+<ul class="link-list">
+<li><a href="https://github.com/cliprise/best-ai-image-generator-resources" target="_blank">Best AI image generator resources</a><span class="link-desc"> - tested rankings, use-case fit, and editing paths for AI image generation.</span></li>
+<li><a href="https://github.com/cliprise/awesome-gpt-image-2-prompts" target="_blank">Awesome GPT Image 2 prompts</a><span class="link-desc"> - OpenAI GPT Image style prompts, text, and layout-sensitive ideas.</span></li>
+<li><a href="https://github.com/cliprise/awesome-nano-banana-pro-prompts" target="_blank">Awesome Nano Banana Pro prompts</a><span class="link-desc"> - Gemini 3 Pro Image class prompts, text, and layout-heavy use cases.</span></li>
+<li><a href="https://github.com/cliprise/awesome-text-to-image-ai-prompts" target="_blank">Awesome text-to-image AI prompts</a><span class="link-desc"> - structured text-to-image briefs and SEO-aware prompt patterns.</span></li>
+<li><a href="https://github.com/cliprise/awesome-ai-product-photography-prompts" target="_blank">Awesome AI product photography prompts</a><span class="link-desc"> - catalog, PDP, and marketplace still image prompt paths.</span></li>
+</ul>
+</section>
+
+<!-- WHAT THIS REPOSITORY IS -->
+<section id="what-this-is" class="section">
+<h2 class="section-title">What This Repository Is</h2>
+<p class="section-desc">This repository is a curated guide for people who want to create better images with AI. It includes:</p>
+<ul class="bullet-list">
+<li>text-to-image prompt formulas</li>
+<li>AI image generator prompt examples</li>
+<li>realistic image prompts</li>
+<li>AI art prompts</li>
+<li>product photo prompts</li>
+<li>e-commerce image workflows</li>
+<li>AI logo generator prompts</li>
+<li>profile picture and avatar prompts</li>
+<li>YouTube thumbnail prompt ideas</li>
+<li>background removal and editing workflows</li>
+<li>image upscaling checklists</li>
+<li>model selection notes</li>
+<li>responsible AI image generation guidelines</li>
+<li>links to relevant Cliprise feature, model, learn and workflow pages</li>
+</ul>
+<p class="section-desc" style="margin-top:20px">The goal is not to collect random prompts. The goal is to help creators understand <strong>why prompts work</strong>, how to adapt them, and how to turn a single generated image into a usable creative asset.</p>
+</section>
+
+<!-- WHY MORE THAN A PROMPT -->
+<section id="why-more-than-prompt" class="section">
+<h2 class="section-title">Why AI Image Generation Is More Than a Prompt</h2>
+<p class="section-desc">Many beginners think AI image generation is simple:</p>
+<div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button>Make a beautiful image.</div>
+<p class="section-desc">That usually produces random results. A stronger prompt gives the model a complete visual brief:</p>
+<div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button>A realistic product photo of a matte black ceramic coffee mug on a warm wooden table beside a window, soft morning light, shallow depth of field, subtle steam, natural shadows, premium lifestyle photography, clean background, no text, no logo, high detail.</div>
+<p class="section-desc">This works better because it defines:</p>
+<ul class="bullet-list">
+<li>subject</li>
+<li>material</li>
+<li>environment</li>
+<li>lighting</li>
+<li>camera feel</li>
+<li>style</li>
+<li>composition</li>
+<li>restrictions</li>
+<li>intended use</li>
+</ul>
+<p class="section-desc" style="margin-top:16px">A strong AI image workflow is not just "image making AI". It is a repeatable system for turning ideas into useful assets.</p>
+</section>
+
+<!-- PROMPT FORMULA -->
+<section id="prompt-formula" class="section">
+<h2 class="section-title">The AI Image Prompt Formula</h2>
+<p class="section-desc">Use this structure for most text-to-image prompts:</p>
+<div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button>[Subject] in [environment], [composition], [lighting], [style], [camera/lens feel], [mood], [quality details], [restrictions].</div>
+<p class="section-desc">Example:</p>
+<div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button>A realistic portrait of a startup founder working at a clean desk in a modern office, medium close-up composition, soft window light, natural skin tones, shallow depth of field, editorial business photography style, calm confident mood, high detail, no text, no extra fingers, no distorted face.</div>
+</section>
+
+<!-- VISUAL BRIEF FORMULA -->
+<section id="visual-brief" class="section">
+<h2 class="section-title">The Visual Brief Formula</h2>
+<p class="section-desc">For higher quality images, think like a creative director.</p>
+<div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button>Purpose: What is this image for?
+Subject: What should be in the image?
+Audience: Who will see it?
+Format: Square, vertical, horizontal or wide?
+Style: Realistic, cinematic, editorial, 3D, illustration, anime, flat design?
+Lighting: Soft daylight, studio lighting, dramatic rim light, neon, golden hour?
+Camera: Macro, close-up, wide angle, product shot, portrait, overhead?
+Composition: Centered, rule of thirds, negative space, hero object, symmetrical?
+Restrictions: No text, no logos, no extra people, no distorted hands, no warped geometry?
+Next step: Use as final image, thumbnail, ad, product photo, video reference or design base?</div>
+</section>
+
+<!-- BEST USE CASES -->
+<section id="best-use-cases" class="section">
+<h2 class="section-title">Best Use Cases for AI Image Generation</h2>
+<p class="section-desc">AI image generation is useful when you need visual ideas, fast iterations, creative assets, campaign concepts or production-ready images.</p>
+<h3 class="section-subtitle">Common use cases</h3>
+<div class="tags-grid">
+<span class="tag">AI product images</span>
+<span class="tag">AI e-commerce photos</span>
+<span class="tag">AI art generation</span>
+<span class="tag">AI profile pictures</span>
+<span class="tag">AI avatars</span>
+<span class="tag">AI YouTube thumbnails</span>
+<span class="tag">AI podcast cover art</span>
+<span class="tag">AI album art</span>
+<span class="tag">AI social media images</span>
+<span class="tag">AI ad creatives</span>
+<span class="tag">AI logo concepts</span>
+<span class="tag">AI fashion photography</span>
+<span class="tag">AI real estate visuals</span>
+<span class="tag">AI interior design concepts</span>
+<span class="tag">AI architecture visualization</span>
+<span class="tag">AI background replacement</span>
+<span class="tag">AI image editing</span>
+<span class="tag">AI photo enhancement</span>
+<span class="tag">AI image upscaling</span>
+<span class="tag">AI print-on-demand designs</span>
+<span class="tag">AI images for video references</span>
+<span class="tag">AI image-to-video source frames</span>
+</div>
+</section>
+
+<!-- RECOMMENDED RESOURCES -->
+<section id="recommended-resources" class="section">
+<h2 class="section-title">Recommended Cliprise Resources</h2>
+<div class="tabs-container">
+<div class="tabs-header" role="tablist" aria-label="Resource categories">
+<button class="tab-btn active" data-tab="core-features" role="tab" aria-selected="true" aria-controls="tab-core-features" id="tab-btn-core-features">Core Features</button>
+<button class="tab-btn" data-tab="starting-guides" role="tab" aria-selected="false" aria-controls="tab-starting-guides" id="tab-btn-starting-guides">Starting Guides</button>
+<button class="tab-btn" data-tab="best-practices" role="tab" aria-selected="false" aria-controls="tab-best-practices" id="tab-btn-best-practices">Best Practices</button>
+<button class="tab-btn" data-tab="model-guides" role="tab" aria-selected="false" aria-controls="tab-model-guides" id="tab-btn-model-guides">Model Guides</button>
+<button class="tab-btn" data-tab="comparisons" role="tab" aria-selected="false" aria-controls="tab-comparisons" id="tab-btn-comparisons">Comparisons</button>
+<button class="tab-btn" data-tab="workflows" role="tab" aria-selected="false" aria-controls="tab-workflows" id="tab-btn-workflows">Workflows</button>
+</div>
+
+<div class="tab-panel active" id="tab-core-features" role="tabpanel" aria-labelledby="tab-btn-core-features">
+<h3 class="section-subtitle">Core feature pages</h3>
+<ul class="link-list">
+<li><a href="https://www.cliprise.app/features/ai-image-generator" target="_blank">AI Image Generator</a></li>
+<li><a href="https://www.cliprise.app/features/ai-art-generator" target="_blank">AI Art Generator</a></li>
+<li><a href="https://www.cliprise.app/features/pro-image-editor" target="_blank">Pro Image Editor</a></li>
+<li><a href="https://www.cliprise.app/features/ai-background-remover" target="_blank">AI Background Remover</a></li>
+<li><a href="https://www.cliprise.app/features/ai-logo-generator" target="_blank">AI Logo Generator</a></li>
+<li><a href="https://www.cliprise.app/features/universal-upscaler" target="_blank">Universal Upscaler</a></li>
+<li><a href="https://www.cliprise.app/features/ai-video-generator" target="_blank">AI Video Generator</a></li>
+<li><a href="https://www.cliprise.app/features/styles" target="_blank">Styles</a></li>
+</ul>
+</div>
+
+<div class="tab-panel" id="tab-starting-guides" role="tabpanel" aria-labelledby="tab-btn-starting-guides">
+<h3 class="section-subtitle">Best starting guides</h3>
+<ul class="link-list">
+<li><a href="https://www.cliprise.app/learn/guides/getting-started/ai-image-generation-complete-guide-2026" target="_blank">AI Image Generation 2026: 14+ Models, Photorealism, and Pro Workflows</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/getting-started/how-to-create-ai-images-complete-guide" target="_blank">How to Create AI Images in 2026: Step-by-Step Guide for Beginners</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/getting-started/how-to-make-ai-art-complete-guide" target="_blank">How to Make AI Art in 2026: Models, Styles, and What Works on Cliprise</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/getting-started/ai-art-maker-complete-guide-2026" target="_blank">AI Art Maker 2026: Create Original AI Art on Cliprise</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/getting-started/ai-portrait-headshot-generator-complete-guide-2026" target="_blank">AI Portrait &amp; Headshot Generator 2026</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/getting-started/ai-background-remover-complete-guide-2026" target="_blank">AI Background Remover 2026</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/getting-started/ai-logo-generator-complete-guide-2026" target="_blank">AI Logo Generator 2026</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/getting-started/ai-thumbnail-generator-complete-guide-2026" target="_blank">AI Thumbnail Generator 2026</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/getting-started/ai-youtube-thumbnail-generator-guide-2026" target="_blank">AI YouTube Thumbnail Generator 2026</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/getting-started/how-to-upscale-image-ai-guide" target="_blank">How to Upscale AI Images</a></li>
+</ul>
+</div>
+
+<div class="tab-panel" id="tab-best-practices" role="tabpanel" aria-labelledby="tab-btn-best-practices">
+<h3 class="section-subtitle">Best practice guides</h3>
+<ul class="link-list">
+<li><a href="https://www.cliprise.app/learn/guides/best-practices/ai-prompt-engineering-complete-guide-2026" target="_blank">AI Prompt Engineering 2026: Prompts That Actually Work</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/best-practices/advanced-prompt-engineering-for-multi-model-workflows" target="_blank">Advanced Prompt Engineering for Multi-Model Workflows</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/best-practices/prompt-length-optimization-short-vs-long-prompts" target="_blank">Prompt Length Optimization</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/best-practices/negative-prompts-guide-fixing-common-ai-generation-mistakes" target="_blank">Negative Prompts Guide</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/best-practices/lighting-prompt-engineering-techniques" target="_blank">Lighting Techniques</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/best-practices/cfg-scale-guide-control-ai-image-video-style" target="_blank">CFG Scale Guide</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/best-practices/seed-values-explained-reproducible-generation-brands" target="_blank">Seed Values Explained</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/best-practices/seeds-consistency" target="_blank">Seeds &amp; Consistency</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/best-practices/safety-copyright" target="_blank">Safety &amp; Copyright Essentials</a></li>
+</ul>
+</div>
+
+<div class="tab-panel" id="tab-model-guides" role="tabpanel" aria-labelledby="tab-btn-model-guides">
+<h3 class="section-subtitle">Model guides for AI image creation</h3>
+<ul class="link-list">
+<li><a href="https://www.cliprise.app/learn/guides/model-guides/gpt-image-1-5-complete-guide" target="_blank">GPT Image 1.5 Complete Guide</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/model-guides/google-imagen-4-complete-guide-ultra-realistic-image-generation" target="_blank">Google Imagen 4 Complete Guide</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/model-guides/nano-banana-pro-complete-guide" target="_blank">Nano Banana Pro Complete Guide</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/model-guides/nano-banana-2-complete-guide-2026" target="_blank">Nano Banana 2 Complete Guide</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/model-guides/seedream-5-0-lite-tutorial" target="_blank">Seedream 5.0 Lite Tutorial</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/model-guides/seedream-4-5-complete-guide" target="_blank">Seedream 4.5 Complete Guide</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/model-guides/seedream-4-0-complete-guide" target="_blank">Seedream 4.0 Complete Guide</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/model-guides/flux-kontext-complete-guide-image-editing-2026" target="_blank">Flux Kontext Guide</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/model-guides/qwen-image-complete-guide" target="_blank">Qwen Image Complete Guide</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/model-guides/qwen-image-edit-complete-guide" target="_blank">Qwen Image Edit Complete Guide</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/model-guides/ideogram-character-complete-guide" target="_blank">Ideogram Character Complete Guide</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/model-guides/ideogram-reframe-complete-guide" target="_blank">Ideogram Reframe Complete Guide</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/model-guides/recraft-remove-background-complete-guide" target="_blank">Recraft Remove Background Guide</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/model-guides/recraft-crisp-upscale-complete-guide" target="_blank">Recraft Crisp Upscale Guide</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/advanced/topaz-image-upscale-guide" target="_blank">Topaz Image Upscale Guide</a></li>
+</ul>
+</div>
+
+<div class="tab-panel" id="tab-comparisons" role="tabpanel" aria-labelledby="tab-btn-comparisons">
+<h3 class="section-subtitle">Comparisons for model selection</h3>
+<ul class="link-list">
+<li><a href="https://www.cliprise.app/learn/comparisons/features/best-ai-image-generator-2026-tested-ranked" target="_blank">Best AI Image Generator 2026</a></li>
+<li><a href="https://www.cliprise.app/learn/comparisons/features/best-ai-video-generator-2026-complete-comparison" target="_blank">Best AI Video Generator 2026</a></li>
+<li><a href="https://www.cliprise.app/learn/comparisons/models/flux-2-vs-midjourney-vs-imagen-4-comparison-2026" target="_blank">Flux 2 vs Midjourney vs Imagen 4</a></li>
+<li><a href="https://www.cliprise.app/learn/comparisons/models/nano-banana-2-vs-imagen-4-vs-flux-2-image-model-comparison-2026" target="_blank">Nano Banana 2 vs Imagen 4 vs Flux 2</a></li>
+<li><a href="https://www.cliprise.app/learn/comparisons/models/gemini-3-pro-vs-imagen-4" target="_blank">Gemini 3 Pro vs Imagen 4</a></li>
+<li><a href="https://www.cliprise.app/learn/comparisons/models/flux-2-pro-vs-midjourney-photorealism-battle-2026" target="_blank">Flux 2 Pro vs Midjourney</a></li>
+<li><a href="https://www.cliprise.app/learn/comparisons/models/seedream-vs-midjourney-budget-ai-image-generator-showdown" target="_blank">Seedream vs Midjourney</a></li>
+<li><a href="https://www.cliprise.app/learn/comparisons/models/qwen-vs-nano-banana-budget-image-generation-models-on-cliprise" target="_blank">Qwen vs Nano Banana</a></li>
+<li><a href="https://www.cliprise.app/learn/comparisons/models/topaz-image-vs-recraft-crisp-upscale" target="_blank">Topaz Image Upscale vs Recraft Crisp Upscale</a></li>
+</ul>
+</div>
+
+<div class="tab-panel" id="tab-workflows" role="tabpanel" aria-labelledby="tab-btn-workflows">
+<h3 class="section-subtitle">Workflow guides</h3>
+<ul class="link-list">
+<li><a href="https://www.cliprise.app/learn/guides/getting-started/ai-ecommerce-photos-complete-guide-2026" target="_blank">AI E-commerce Product Photos</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/getting-started/ai-product-photos-ecommerce-complete-guide" target="_blank">AI Product Photos for E-commerce</a></li>
+<li><a href="https://www.cliprise.app/learn/workflows/ecommerce/ai-product-photography-complete-guide" target="_blank">AI Product Photography Workflow</a></li>
+<li><a href="https://www.cliprise.app/learn/workflows/ecommerce/restaurant-menu-photography-ai-generated-food-images-sell" target="_blank">Restaurant Menu Photography</a></li>
+<li><a href="https://www.cliprise.app/learn/workflows/ecommerce/ai-fashion-photography-workflows" target="_blank">AI Fashion Photography Workflows</a></li>
+<li><a href="https://www.cliprise.app/learn/workflows/ecommerce/ai-tshirt-design-workflow-upload-ready-file" target="_blank">AI T-Shirt Design Workflow</a></li>
+<li><a href="https://www.cliprise.app/learn/workflows/ecommerce/ai-art-print-on-demand-etsy-redbubble-workflow" target="_blank">AI Art for Print-on-Demand</a></li>
+<li><a href="https://www.cliprise.app/learn/workflows/ecommerce/seasonal-pod-design-workflow-50-designs-weekend" target="_blank">Seasonal POD Design Workflow</a></li>
+<li><a href="https://www.cliprise.app/learn/workflows/marketing/ai-album-art-midjourney-flux-ideogram-workflow" target="_blank">AI Album Art Workflow</a></li>
+<li><a href="https://www.cliprise.app/learn/workflows/marketing/podcast-creators-ai-thumbnail-generation-strategy" target="_blank">Podcast Creators: AI Thumbnail Generation Strategy</a></li>
+<li><a href="https://www.cliprise.app/learn/workflows/marketing/youtube-thumbnail-workflow" target="_blank">YouTube Thumbnail Workflow</a></li>
+<li><a href="https://www.cliprise.app/learn/workflows/professional/architecture-visualization-ai-sketch-photorealistic-render" target="_blank">Architecture AI Workflow</a></li>
+<li><a href="https://www.cliprise.app/learn/workflows/professional/interior-design-ai-workflow-transform-spaces-minutes" target="_blank">Interior Design AI Workflow</a></li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- MODEL PAGES -->
+<section id="model-pages" class="section">
+<h2 class="section-title">Model Pages to Explore</h2>
+
+<h3 class="section-subtitle">Image generation and editing models</h3>
+<ul class="link-list">
+<li><a href="https://www.cliprise.app/models/gpt-image-1-5" target="_blank">GPT Image 1.5</a></li>
+<li><a href="https://www.cliprise.app/models/4o-image" target="_blank">4o Image</a></li>
+<li><a href="https://www.cliprise.app/models/google-imagen-4" target="_blank">Google Imagen 4</a></li>
+<li><a href="https://www.cliprise.app/models/nano-banana" target="_blank">Nano Banana</a></li>
+<li><a href="https://www.cliprise.app/models/nano-banana-2" target="_blank">Nano Banana 2</a></li>
+<li><a href="https://www.cliprise.app/models/nano-banana-pro" target="_blank">Nano Banana Pro</a></li>
+<li><a href="https://www.cliprise.app/models/seedream-3-0" target="_blank">Seedream 3.0</a></li>
+<li><a href="https://www.cliprise.app/models/seedream-4-0" target="_blank">Seedream 4.0</a></li>
+<li><a href="https://www.cliprise.app/models/seedream-4-5" target="_blank">Seedream 4.5</a></li>
+<li><a href="https://www.cliprise.app/models/seedream-5-0-lite" target="_blank">Seedream 5.0 Lite</a></li>
+<li><a href="https://www.cliprise.app/models/flux-2" target="_blank">Flux 2</a></li>
+<li><a href="https://www.cliprise.app/models/flux-kontext" target="_blank">Flux Kontext</a></li>
+<li><a href="https://www.cliprise.app/models/midjourney" target="_blank">Midjourney</a></li>
+<li><a href="https://www.cliprise.app/models/qwen-image" target="_blank">Qwen Image</a></li>
+<li><a href="https://www.cliprise.app/models/qwen-image-edit" target="_blank">Qwen Image Edit</a></li>
+<li><a href="https://www.cliprise.app/models/ideogram-v3" target="_blank">Ideogram v3</a></li>
+<li><a href="https://www.cliprise.app/models/ideogram-character" target="_blank">Ideogram Character</a></li>
+<li><a href="https://www.cliprise.app/models/ideogram-reframe" target="_blank">Ideogram Reframe</a></li>
+<li><a href="https://www.cliprise.app/models/recraft-remove-bg" target="_blank">Recraft Remove BG</a></li>
+<li><a href="https://www.cliprise.app/models/recraft-crisp-upscale" target="_blank">Recraft Crisp Upscale</a></li>
+<li><a href="https://www.cliprise.app/models/topaz-image-upscale" target="_blank">Topaz Image Upscale</a></li>
+<li><a href="https://www.cliprise.app/models/grok-imagine" target="_blank">Grok Imagine</a></li>
+<li><a href="https://www.cliprise.app/models/luma-modify" target="_blank">Luma Modify</a></li>
+</ul>
+
+<h3 class="section-subtitle">Video models for image-to-video workflows</h3>
+<ul class="link-list">
+<li><a href="https://www.cliprise.app/features/ai-video-generator" target="_blank">AI Video Generator</a></li>
+<li><a href="https://www.cliprise.app/models/seedance-2-0" target="_blank">Seedance 2.0</a></li>
+<li><a href="https://www.cliprise.app/models/sora-2" target="_blank">Sora 2</a></li>
+<li><a href="https://www.cliprise.app/models/veo-3-1-fast" target="_blank">Veo 3.1 Fast</a></li>
+<li><a href="https://www.cliprise.app/models/veo-3-1-quality" target="_blank">Veo 3.1 Quality</a></li>
+<li><a href="https://www.cliprise.app/models/kling-3-0" target="_blank">Kling 3.0</a></li>
+<li><a href="https://www.cliprise.app/models/runway-gen4-turbo" target="_blank">Runway Gen-4 Turbo</a></li>
+<li><a href="https://www.cliprise.app/models/wan-2-6" target="_blank">Wan 2.6</a></li>
+</ul>
+</section>
+
+<!-- PROMPT LIBRARY -->
+<section id="prompt-library" class="section">
+<h2 class="section-title">Prompt Library</h2>
+<p class="section-desc">The following prompts are designed as starting points. Replace the subject, style, product, environment and format for your own use case.</p>
+
+<div class="card expandable-card expanded">
+<div class="card-header" onclick="toggleCard(this.parentElement)" role="button" tabindex="0" aria-expanded="true">
+<h3>1. Realistic product photo prompt</h3>
+<span class="expand-icon">&#9660;</span>
+</div>
+<div class="card-body">
+<div class="code-block"><button class="copy-btn" onclick="event.stopPropagation();copyCode(this)">Copy</button>A realistic studio product photo of a matte black wireless headphone case standing upright on a dark reflective surface, soft rim lighting, subtle blue highlights, shallow depth of field, premium technology commercial style, clean background, high detail, no text, no extra objects, no distorted logo.</div>
+<p style="margin-top:12px;font-weight:600;color:var(--text-primary)">Best for:</p>
+<ul class="best-for-list">
+<li>e-commerce product images</li>
+<li>product launch graphics</li>
+<li>social ad creatives</li>
+<li>landing page visuals</li>
+</ul>
+<div class="prompt-resources">
+<strong>Related Cliprise resources:</strong>
+<ul>
+<li><a href="https://www.cliprise.app/learn/guides/getting-started/ai-product-photos-ecommerce-complete-guide" target="_blank">AI Product Photos 2026</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/getting-started/ai-ecommerce-photos-complete-guide-2026" target="_blank">AI E-commerce Product Photos</a></li>
+<li><a href="https://www.cliprise.app/learn/workflows/ecommerce/ai-product-photography-complete-guide" target="_blank">AI Product Photography Workflow</a></li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="card expandable-card">
+<div class="card-header" onclick="toggleCard(this.parentElement)" role="button" tabindex="0" aria-expanded="false">
+<h3>2. Text to image AI portrait prompt</h3>
+<span class="expand-icon">&#9660;</span>
+</div>
+<div class="card-body">
+<div class="code-block"><button class="copy-btn" onclick="event.stopPropagation();copyCode(this)">Copy</button>A realistic editorial portrait of a confident creative professional in a modern studio, medium close-up composition, soft daylight, natural skin texture, shallow depth of field, clean neutral background, premium magazine photography style, calm expression, high detail, no text, no extra fingers, no face distortion.</div>
+<p style="margin-top:12px;font-weight:600;color:var(--text-primary)">Best for:</p>
+<ul class="best-for-list">
+<li>profile pictures</li>
+<li>founder images</li>
+<li>creative portfolio visuals</li>
+<li>professional portraits</li>
+</ul>
+<div class="prompt-resources">
+<strong>Related Cliprise resources:</strong>
+<ul>
+<li><a href="https://www.cliprise.app/learn/guides/getting-started/ai-portrait-headshot-generator-complete-guide-2026" target="_blank">AI Portrait &amp; Headshot Generator</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/getting-started/ai-avatar-generator-complete-guide-2026" target="_blank">AI Avatar Generator</a></li>
+<li><a href="https://www.cliprise.app/models/ideogram-character" target="_blank">Ideogram Character</a></li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="card expandable-card">
+<div class="card-header" onclick="toggleCard(this.parentElement)" role="button" tabindex="0" aria-expanded="false">
+<h3>3. AI art generator fantasy scene prompt</h3>
+<span class="expand-icon">&#9660;</span>
+</div>
+<div class="card-body">
+<div class="code-block"><button class="copy-btn" onclick="event.stopPropagation();copyCode(this)">Copy</button>A detailed fantasy landscape with a glowing ancient tree in the center of a misty valley, soft moonlight, floating particles, cinematic composition, rich atmospheric depth, painterly realism, elegant color palette, magical but grounded mood, high detail, no text, no modern objects, no characters.</div>
+<p style="margin-top:12px;font-weight:600;color:var(--text-primary)">Best for:</p>
+<ul class="best-for-list">
+<li>concept art</li>
+<li>book covers</li>
+<li>game moodboards</li>
+<li>fantasy worldbuilding</li>
+</ul>
+<div class="prompt-resources">
+<strong>Related Cliprise resources:</strong>
+<ul>
+<li><a href="https://www.cliprise.app/features/ai-art-generator" target="_blank">AI Art Generator</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/getting-started/ai-art-maker-complete-guide-2026" target="_blank">AI Art Maker 2026</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/getting-started/how-to-make-ai-art-complete-guide" target="_blank">How to Make AI Art</a></li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="card expandable-card">
+<div class="card-header" onclick="toggleCard(this.parentElement)" role="button" tabindex="0" aria-expanded="false">
+<h3>4. AI logo generator concept prompt</h3>
+<span class="expand-icon">&#9660;</span>
+</div>
+<div class="card-body">
+<div class="code-block"><button class="copy-btn" onclick="event.stopPropagation();copyCode(this)">Copy</button>A clean modern logo concept for a sustainable coffee brand, simple geometric icon combining a coffee bean and a leaf, flat vector style, balanced negative space, premium minimal design, black and warm green color palette, centered composition, no gradients, no photorealistic elements, no background scene.</div>
+<p style="margin-top:12px;font-weight:600;color:var(--text-primary)">Best for:</p>
+<ul class="best-for-list">
+<li>brand identity brainstorming</li>
+<li>logo concept exploration</li>
+<li>startup visual identity</li>
+<li>agency pitches</li>
+</ul>
+<div class="prompt-resources">
+<strong>Related Cliprise resources:</strong>
+<ul>
+<li><a href="https://www.cliprise.app/features/ai-logo-generator" target="_blank">AI Logo Generator</a></li>
+<li><a href="https://www.cliprise.app/learn/guides/getting-started/ai-logo-generator-complete-guide-2026" target="_blank">AI Logo Generator 2026</a></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- VISUAL BRIEF BUILDER -->
+<section id="brief-builder-section" class="section">
+<h2 class="section-title">Visual Brief Builder</h2>
+<p class="section-desc">Use this interactive tool to build a complete visual brief prompt. Fill in the fields below and generate your prompt.</p>
+<div id="brief-builder">
+<div class="builder-grid">
+<div class="builder-field">
+<label for="bb-purpose">Purpose</label>
+<select id="bb-purpose">
+<option value="">Select purpose...</option>
+<option value="Product photo">Product photo</option>
+<option value="Social media post">Social media post</option>
+<option value="YouTube thumbnail">YouTube thumbnail</option>
+<option value="Profile picture">Profile picture</option>
+<option value="Logo concept">Logo concept</option>
+<option value="Art print">Art print</option>
+<option value="Ad creative">Ad creative</option>
+<option value="Website hero image">Website hero image</option>
+<option value="Book cover">Book cover</option>
+<option value="Video reference frame">Video reference frame</option>
+</select>
+</div>
+<div class="builder-field">
+<label for="bb-subject">Subject</label>
+<input type="text" id="bb-subject" placeholder="e.g., A matte black coffee mug">
+</div>
+<div class="builder-field">
+<label for="bb-audience">Audience</label>
+<input type="text" id="bb-audience" placeholder="e.g., Young professionals, gamers">
+</div>
+<div class="builder-field">
+<label for="bb-format">Format</label>
+<select id="bb-format">
+<option value="">Select format...</option>
+<option value="Square (1:1)">Square (1:1)</option>
+<option value="Vertical (4:5)">Vertical (4:5)</option>
+<option value="Horizontal (16:9)">Horizontal (16:9)</option>
+<option value="Wide (21:9)">Wide (21:9)</option>
+<option value="Portrait (9:16)">Portrait (9:16)</option>
+</select>
+</div>
+<div class="builder-field">
+<label for="bb-style">Style</label>
+<select id="bb-style">
+<option value="">Select style...</option>
+<option value="Realistic photography">Realistic photography</option>
+<option value="Cinematic">Cinematic</option>
+<option value="Editorial">Editorial</option>
+<option value="3D render">3D render</option>
+<option value="Illustration">Illustration</option>
+<option value="Anime">Anime</option>
+<option value="Flat design">Flat design</option>
+<option value="Painterly">Painterly</option>
+<option value="Minimal vector">Minimal vector</option>
+</select>
+</div>
+<div class="builder-field">
+<label for="bb-lighting">Lighting</label>
+<select id="bb-lighting">
+<option value="">Select lighting...</option>
+<option value="Soft daylight">Soft daylight</option>
+<option value="Studio lighting">Studio lighting</option>
+<option value="Dramatic rim light">Dramatic rim light</option>
+<option value="Neon glow">Neon glow</option>
+<option value="Golden hour">Golden hour</option>
+<option value="Moonlight">Moonlight</option>
+<option value="Overcast natural">Overcast natural</option>
+</select>
+</div>
+<div class="builder-field">
+<label for="bb-camera">Camera</label>
+<select id="bb-camera">
+<option value="">Select camera...</option>
+<option value="Macro">Macro</option>
+<option value="Close-up">Close-up</option>
+<option value="Medium shot">Medium shot</option>
+<option value="Wide angle">Wide angle</option>
+<option value="Product shot">Product shot</option>
+<option value="Portrait">Portrait</option>
+<option value="Overhead/flat lay">Overhead/flat lay</option>
+<option value="Eye level">Eye level</option>
+</select>
+</div>
+<div class="builder-field">
+<label for="bb-composition">Composition</label>
+<select id="bb-composition">
+<option value="">Select composition...</option>
+<option value="Centered">Centered</option>
+<option value="Rule of thirds">Rule of thirds</option>
+<option value="Negative space">Negative space</option>
+<option value="Hero object">Hero object</option>
+<option value="Symmetrical">Symmetrical</option>
+<option value="Dynamic diagonal">Dynamic diagonal</option>
+</select>
+</div>
+<div class="builder-field">
+<label for="bb-restrictions">Restrictions</label>
+<input type="text" id="bb-restrictions" placeholder="e.g., No text, no logos, no extra people">
+</div>
+<div class="builder-field">
+<label for="bb-nextstep">Next Step</label>
+<select id="bb-nextstep">
+<option value="">Select next step...</option>
+<option value="Use as final image">Use as final image</option>
+<option value="Use as thumbnail">Use as thumbnail</option>
+<option value="Use as ad creative">Use as ad creative</option>
+<option value="Use as product photo">Use as product photo</option>
+<option value="Use as video reference">Use as video reference</option>
+<option value="Use as design base">Use as design base</option>
+</select>
+</div>
+</div>
+<div class="btn-row">
+<button id="generate-btn" onclick="generateBrief()">Generate Prompt</button>
+<button id="copy-generated" onclick="copyGenerated()">Copy Prompt</button>
+</div>
+<div id="generated-prompt">Your generated prompt will appear here...</div>
+</div>
+</section>
+
+<div id="no-results">No results found. Try a different search term.</div>
+</main>
+
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<script>
+// Theme management
+(function() {
+  var saved = localStorage.getItem('theme');
+  if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+})();
+
+document.addEventListener('DOMContentLoaded', function() {
+  var themeToggle = document.getElementById('theme-toggle');
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('sidebar-overlay');
+  var hamburger = document.getElementById('hamburger');
+  var searchInput = document.getElementById('search-input');
+  var scrollProgress = document.getElementById('scroll-progress');
+  var backToTop = document.getElementById('back-to-top');
+  var sections = document.querySelectorAll('.section');
+  var sidebarLinks = document.querySelectorAll('#sidebar a');
+
+  // --- ARIA: Theme toggle label ---
+  function updateThemeIcon() {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    themeToggle.innerHTML = isDark ? '&#9788;' : '&#9790;';
+    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  updateThemeIcon();
+
+  themeToggle.addEventListener('click', function() {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (isDark) {
+      document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('theme', 'light');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem('theme', 'dark');
+    }
+    updateThemeIcon();
+  });
+
+  // --- ARIA: Hamburger aria-expanded ---
+  hamburger.setAttribute('aria-expanded', 'false');
+  hamburger.addEventListener('click', function() {
+    var isOpen = sidebar.classList.toggle('open');
+    overlay.classList.toggle('visible');
+    hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+
+  overlay.addEventListener('click', function() {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('visible');
+    hamburger.setAttribute('aria-expanded', 'false');
+  });
+
+  // Close sidebar on link click (mobile)
+  sidebarLinks.forEach(function(link) {
+    link.addEventListener('click', function() {
+      if (window.innerWidth <= 1024) {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('visible');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  // Scroll progress
+  window.addEventListener('scroll', function() {
+    var winScroll = document.documentElement.scrollTop;
+    var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    var scrolled = (winScroll / height) * 100;
+    scrollProgress.style.width = scrolled + '%';
+
+    if (winScroll > 400) {
+      backToTop.classList.add('visible');
+    } else {
+      backToTop.classList.remove('visible');
+    }
+  });
+
+  // Intersection Observer for fade-in sections
+  var observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  sections.forEach(function(s) { observer.observe(s); });
+
+  // Active sidebar tracking
+  var sectionObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var id = entry.target.id;
+        sidebarLinks.forEach(function(l) { l.classList.remove('active'); });
+        var activeLink = document.querySelector('#sidebar a[href="#' + id + '"]');
+        if (activeLink) activeLink.classList.add('active');
+      }
+    });
+  }, { threshold: 0.2, rootMargin: '-80px 0px -60% 0px' });
+
+  document.querySelectorAll('section[id]').forEach(function(s) { sectionObserver.observe(s); });
+
+  // --- ARIA: Tabs accessibility ---
+  var tabsHeader = document.querySelector('.tabs-header');
+  if (tabsHeader) {
+    tabsHeader.setAttribute('role', 'tablist');
+  }
+  document.querySelectorAll('.tab-btn').forEach(function(btn) {
+    var tabId = btn.getAttribute('data-tab');
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', btn.classList.contains('active') ? 'true' : 'false');
+    btn.setAttribute('aria-controls', 'tab-' + tabId);
+    btn.id = 'tab-btn-' + tabId;
+  });
+  document.querySelectorAll('.tab-panel').forEach(function(panel) {
+    panel.setAttribute('role', 'tabpanel');
+    var panelId = panel.id; // e.g. tab-core-features
+    var tabKey = panelId.replace('tab-', '');
+    panel.setAttribute('aria-labelledby', 'tab-btn-' + tabKey);
+  });
+
+  // Tab click handler
+  document.querySelectorAll('.tab-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var tabId = this.getAttribute('data-tab');
+      var container = this.closest('.tabs-container');
+      container.querySelectorAll('.tab-btn').forEach(function(b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      container.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+      this.classList.add('active');
+      this.setAttribute('aria-selected', 'true');
+      document.getElementById('tab-' + tabId).classList.add('active');
+    });
+
+    // Keyboard navigation for tabs (arrow keys)
+    btn.addEventListener('keydown', function(e) {
+      var tabs = Array.from(this.closest('.tabs-header').querySelectorAll('.tab-btn'));
+      var idx = tabs.indexOf(this);
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        var next = tabs[(idx + 1) % tabs.length];
+        next.focus();
+        next.click();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        var prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+        prev.focus();
+        prev.click();
+      }
+    });
+  });
+
+  // --- ARIA: Expandable cards accessibility ---
+  document.querySelectorAll('.expandable-card').forEach(function(card) {
+    var header = card.querySelector('.card-header');
+    header.setAttribute('role', 'button');
+    header.setAttribute('tabindex', '0');
+    header.setAttribute('aria-expanded', card.classList.contains('expanded') ? 'true' : 'false');
+
+    // Keyboard handler for Enter/Space
+    header.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleCard(card);
+      }
+    });
+  });
+
+  // --- Search with in-section highlighting ---
+  function removeHighlights() {
+    document.querySelectorAll('.search-highlight').forEach(function(el) {
+      var parent = el.parentNode;
+      parent.replaceChild(document.createTextNode(el.textContent), el);
+      parent.normalize();
+    });
+  }
+
+  function highlightTextInNode(node, query) {
+    if (node.nodeType === 3) { // Text node
+      var text = node.textContent;
+      var lower = text.toLowerCase();
+      var idx = lower.indexOf(query);
+      if (idx === -1) return false;
+      var fragment = document.createDocumentFragment();
+      var lastIdx = 0;
+      while (idx !== -1) {
+        if (idx > lastIdx) {
+          fragment.appendChild(document.createTextNode(text.substring(lastIdx, idx)));
+        }
+        var span = document.createElement('span');
+        span.className = 'search-highlight';
+        span.textContent = text.substring(idx, idx + query.length);
+        fragment.appendChild(span);
+        lastIdx = idx + query.length;
+        idx = lower.indexOf(query, lastIdx);
+      }
+      if (lastIdx < text.length) {
+        fragment.appendChild(document.createTextNode(text.substring(lastIdx)));
+      }
+      node.parentNode.replaceChild(fragment, node);
+      return true;
+    } else if (node.nodeType === 1 && node.childNodes.length > 0 &&
+               !/(script|style|button)/i.test(node.tagName) &&
+               !node.classList.contains('copy-btn')) {
+      // Element node - recurse into children
+      var children = Array.from(node.childNodes);
+      var highlighted = false;
+      for (var i = 0; i < children.length; i++) {
+        if (highlightTextInNode(children[i], query)) {
+          highlighted = true;
+        }
+      }
+      return highlighted;
+    }
+    return false;
+  }
+
+  searchInput.addEventListener('input', function() {
+    var query = this.value.trim().toLowerCase();
+    var allSections = document.querySelectorAll('#main-content .section');
+    var noResults = document.getElementById('no-results');
+    var visibleCount = 0;
+
+    // Always remove existing highlights first
+    removeHighlights();
+
+    if (!query) {
+      allSections.forEach(function(s) { s.classList.remove('search-hidden'); });
+      noResults.style.display = 'none';
+      return;
+    }
+
+    allSections.forEach(function(s) {
+      var text = s.textContent.toLowerCase();
+      if (text.includes(query)) {
+        s.classList.remove('search-hidden');
+        s.classList.add('visible');
+        visibleCount++;
+        // Highlight matches within this section
+        highlightTextInNode(s, query);
+      } else {
+        s.classList.add('search-hidden');
+      }
+    });
+
+    noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+  });
+});
+
+// Copy code block
+function copyCode(btn) {
+  event.stopPropagation();
+  var block = btn.parentElement;
+  var text = block.textContent.replace('Copy', '').replace('Copied!', '').trim();
+  navigator.clipboard.writeText(text).then(function() {
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(function() {
+      btn.textContent = 'Copy';
+      btn.classList.remove('copied');
+    }, 2000);
+  }).catch(function() {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(function() {
+      btn.textContent = 'Copy';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+// Toggle expandable cards
+function toggleCard(card) {
+  card.classList.toggle('expanded');
+  var header = card.querySelector('.card-header');
+  var isExpanded = card.classList.contains('expanded');
+  header.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+}
+
+// Brief Builder - generates Visual Brief Formula format and Prompt Formula format
+function generateBrief() {
+  var purpose = document.getElementById('bb-purpose').value;
+  var subject = document.getElementById('bb-subject').value;
+  var audience = document.getElementById('bb-audience').value;
+  var format = document.getElementById('bb-format').value;
+  var style = document.getElementById('bb-style').value;
+  var lighting = document.getElementById('bb-lighting').value;
+  var camera = document.getElementById('bb-camera').value;
+  var composition = document.getElementById('bb-composition').value;
+  var restrictions = document.getElementById('bb-restrictions').value;
+  var nextstep = document.getElementById('bb-nextstep').value;
+
+  if (!subject) {
+    document.getElementById('generated-prompt').textContent = 'Please fill in at least a subject to generate a prompt.';
+    return;
+  }
+
+  // --- Visual Brief Formula output (labeled fields) ---
+  var brief = '=== Visual Brief ===\n';
+  brief += 'Purpose: ' + (purpose || '(not specified)') + '\n';
+  brief += 'Subject: ' + subject + '\n';
+  brief += 'Audience: ' + (audience || '(not specified)') + '\n';
+  brief += 'Format: ' + (format || '(not specified)') + '\n';
+  brief += 'Style: ' + (style || '(not specified)') + '\n';
+  brief += 'Lighting: ' + (lighting || '(not specified)') + '\n';
+  brief += 'Camera: ' + (camera || '(not specified)') + '\n';
+  brief += 'Composition: ' + (composition || '(not specified)') + '\n';
+  brief += 'Restrictions: ' + (restrictions || '(not specified)') + '\n';
+  brief += 'Next step: ' + (nextstep || '(not specified)') + '\n';
+
+  // --- Prompt Formula output ---
+  // Format: [Subject] in [environment], [composition], [lighting], [style], [camera/lens feel], [mood], [quality details], [restrictions].
+  var promptParts = [];
+
+  // Subject (required)
+  promptParts.push(subject);
+
+  // Environment - derive from purpose/audience context
+  if (purpose) {
+    var envMap = {
+      'Product photo': 'in a professional studio setting',
+      'Social media post': 'in a vibrant lifestyle setting',
+      'YouTube thumbnail': 'in a dynamic eye-catching scene',
+      'Profile picture': 'in a clean professional environment',
+      'Logo concept': 'on a clean minimal background',
+      'Art print': 'in an imaginative artistic environment',
+      'Ad creative': 'in a compelling commercial setting',
+      'Website hero image': 'in a modern aspirational scene',
+      'Book cover': 'in an evocative atmospheric setting',
+      'Video reference frame': 'in a cinematic scene'
+    };
+    promptParts.push(envMap[purpose] || 'in a carefully composed setting');
+  }
+
+  // Composition
+  if (composition) {
+    promptParts.push(composition.toLowerCase() + ' composition');
+  }
+
+  // Lighting
+  if (lighting) {
+    promptParts.push(lighting.toLowerCase());
+  }
+
+  // Style
+  if (style) {
+    promptParts.push(style.toLowerCase() + ' style');
+  }
+
+  // Camera/lens feel
+  if (camera) {
+    promptParts.push(camera.toLowerCase() + ' shot');
+  }
+
+  // Quality details
+  promptParts.push('high detail');
+
+  // Format as quality modifier
+  if (format) {
+    promptParts.push(format.toLowerCase() + ' format');
+  }
+
+  // Restrictions
+  if (restrictions) {
+    promptParts.push(restrictions.toLowerCase());
+  }
+
+  var prompt = promptParts[0];
+  if (promptParts.length > 1) {
+    // Join subject + environment with space (already includes "in"), then comma-separate the rest
+    var envIdx = purpose ? 1 : -1;
+    if (envIdx === 1) {
+      prompt = promptParts[0] + ' ' + promptParts[1];
+      if (promptParts.length > 2) {
+        prompt += ', ' + promptParts.slice(2).join(', ');
+      }
+    } else {
+      prompt = promptParts.join(', ');
+    }
+  }
+  prompt += '.';
+
+  brief += '\n=== Generated Prompt (Prompt Formula) ===\n' + prompt;
+
+  document.getElementById('generated-prompt').textContent = brief;
+}
+
+function copyGenerated() {
+  var text = document.getElementById('generated-prompt').textContent;
+  if (!text || text === 'Your generated prompt will appear here...') return;
+  navigator.clipboard.writeText(text).then(function() {
+    var btn = document.getElementById('copy-generated');
+    btn.textContent = 'Copied!';
+    setTimeout(function() { btn.textContent = 'Copy Prompt'; }, 2000);
+  }).catch(function() {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    var btn = document.getElementById('copy-generated');
+    btn.textContent = 'Copied!';
+    setTimeout(function() { btn.textContent = 'Copy Prompt'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
