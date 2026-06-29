@@ -6,27 +6,27 @@ export function Footer() {
       <div className="footer-inner">
         <div className="footer-section">
           <h4>Resources</h4>
-          <a href="https://www.cliprise.app/" target="_blank" rel="noopener noreferrer">Cliprise</a>
-          <a href="https://www.cliprise.app/learn" target="_blank" rel="noopener noreferrer">Learn</a>
-          <a href="https://www.cliprise.app/models" target="_blank" rel="noopener noreferrer">Models</a>
-          <a href="https://www.cliprise.app/pricing" target="_blank" rel="noopener noreferrer">Pricing</a>
+          <a href="https://huggingface.co" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+          <a href="https://civitai.com" target="_blank" rel="noopener noreferrer">Civitai</a>
+          <a href="https://stable-diffusion-art.com" target="_blank" rel="noopener noreferrer">Stable Diffusion Art</a>
+          <a href="https://prompthero.com" target="_blank" rel="noopener noreferrer">PromptHero</a>
         </div>
         <div className="footer-section">
-          <h4>Features</h4>
-          <a href="https://www.cliprise.app/features/ai-image-generator" target="_blank" rel="noopener noreferrer">AI Image Generator</a>
-          <a href="https://www.cliprise.app/features/ai-art-generator" target="_blank" rel="noopener noreferrer">AI Art Generator</a>
-          <a href="https://www.cliprise.app/features/pro-image-editor" target="_blank" rel="noopener noreferrer">Pro Image Editor</a>
-          <a href="https://www.cliprise.app/features/ai-logo-generator" target="_blank" rel="noopener noreferrer">AI Logo Generator</a>
+          <h4>Tools</h4>
+          <a href="https://github.com/AUTOMATIC1111/stable-diffusion-webui" target="_blank" rel="noopener noreferrer">Stable Diffusion WebUI</a>
+          <a href="https://github.com/comfyanonymous/ComfyUI" target="_blank" rel="noopener noreferrer">ComfyUI</a>
+          <a href="https://github.com/invoke-ai/InvokeAI" target="_blank" rel="noopener noreferrer">InvokeAI</a>
+          <a href="https://github.com/xinntao/Real-ESRGAN" target="_blank" rel="noopener noreferrer">Real-ESRGAN</a>
         </div>
         <div className="footer-section">
           <h4>GitHub</h4>
-          <a href="https://github.com/cliprise/best-ai-image-generator-resources" target="_blank" rel="noopener noreferrer">Best AI Image Generator Resources</a>
-          <a href="https://github.com/cliprise/awesome-gpt-image-2-prompts" target="_blank" rel="noopener noreferrer">GPT Image Prompts</a>
-          <a href="https://github.com/cliprise/awesome-text-to-image-ai-prompts" target="_blank" rel="noopener noreferrer">Text-to-Image Prompts</a>
+          <a href="https://github.com/AUTOMATIC1111/stable-diffusion-webui" target="_blank" rel="noopener noreferrer">Stable Diffusion WebUI</a>
+          <a href="https://github.com/comfyanonymous/ComfyUI" target="_blank" rel="noopener noreferrer">ComfyUI</a>
+          <a href="https://github.com/aishwaryanr/awesome-generative-ai-guide" target="_blank" rel="noopener noreferrer">Awesome Generative AI Guide</a>
         </div>
       </div>
       <div className="footer-bottom">
-        <p>This is an educational prompt and workflow resource. For real generation, editing, model access, and production workflows, visit <a href="https://www.cliprise.app/" target="_blank" rel="noopener noreferrer">Cliprise</a>.</p>
+        <p>This is an educational prompt and workflow resource. For real generation, editing, and model access, explore the open-source tools and communities linked above.</p>
       </div>
     </footer>
   );
