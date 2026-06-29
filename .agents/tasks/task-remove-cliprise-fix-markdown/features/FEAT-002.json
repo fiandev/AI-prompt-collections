@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "fix",
   "description": "Fix footer link duplication between Tools and GitHub sections, and replace camenduru/stable-diffusion-webui-colab with a more established community resource in relatedGitHubResources.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "In src/components/Footer.tsx: Replace the duplicate links in the GitHub section (Stable Diffusion WebUI and ComfyUI which are identical to the Tools section) with differentiated community resources like Lexica.art, OpenArt.ai, or stable-diffusion-art.com.",
     "In src/data/content.ts: Replace the camenduru/stable-diffusion-webui-colab entry in relatedGitHubResources with a more established community resource such as huggingface/diffusers."
@@ -18,5 +18,5 @@
     "Visually inspect Footer.tsx to confirm no duplicate links between Tools and GitHub sections"
   ],
   "blocked_reason": null,
-  "findings": null
+  "findings": "Renamed the footer GitHub section to Community to better reflect its purpose. Used Hugging Face Spaces instead of stable-diffusion-art.com in Community section to avoid duplication with the Resources section. dist/bundle.js is gitignored so not included in commit despite being rebuilt."
 }
