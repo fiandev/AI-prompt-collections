@@ -22,7 +22,7 @@ export function ModelsPage() {
     <div className="page models-page">
       <h1 className="page-title">AI Models</h1>
       <p className="page-subtitle">
-        Explore image generation, editing, and video models available on Cliprise.
+        Explore image generation, editing, and video models from the open-source AI community.
       </p>
 
       <div className="tabs">
@@ -48,7 +48,7 @@ export function ModelsPage() {
             href={model.url}
             className="model-card"
           >
-            <span className="card-link-text">View on Cliprise &rarr;</span>
+            <span className="card-link-text">View Model &rarr;</span>
           </Card>
         ))}
       </div>

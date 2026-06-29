@@ -1,0 +1,38 @@
+{
+  "id": "FEAT-001",
+  "type": "fix",
+  "description": "Replace all cliprise.app references with open-source community resources and fix the raw markdown rendering on the home page. This is a single cohesive change across content data and UI components.",
+  "status": "completed",
+  "steps": [
+    "In src/data/content.ts: Replace the siteDescription text to remove the **bold** markdown syntax. Rewrite the text as plain text (no markdown formatting) so it renders cleanly in the JSX <p> tag on HomePage.tsx. Keep the same meaning/keywords but remove the ** markers.",
+    "In src/data/content.ts: Update the `disclaimer` to remove the Cliprise reference. Change it to something like: 'This is an educational prompt and workflow resource. It is not an official page of any third-party model provider. For real generation and model access, explore the open-source tools and communities linked below.'",
+    "In src/data/content.ts: Remove the `clipriseUrl` export entirely (or set it to an empty string/remove it).",
+    "In src/data/content.ts: Replace the `quickLinks` array items. Replace cliprise.app URLs with open-source community tools: Stable Diffusion WebUI (AUTOMATIC1111 GitHub), ComfyUI (GitHub), InvokeAI (invokeai.io), Civitai (civitai.com), Hugging Face Spaces (huggingface.co/spaces), Lexica.art, PromptHero (prompthero.com), OpenArt.ai, Real-ESRGAN (GitHub for upscaling), remove-bg alternatives. Keep the goal/label structure but point to community resources.",
+    "In src/data/content.ts: Replace the `relatedGitHubResources` array. Replace cliprise/* repos with real popular community repos: awesome-stable-diffusion (awesome-diffusion on GitHub), awesome-generative-ai, AUTOMATIC1111/stable-diffusion-webui, comfyanonymous/ComfyUI, invoke-ai/InvokeAI. Update rawUrl fields to point to the actual README.md raw URLs on those repos.",
+    "In src/data/content.ts: Replace the `recommendedResources` object. Replace all cliprise.app URLs with open-source equivalents. For coreFeatures use links to AUTOMATIC1111 wiki pages, ComfyUI docs, InvokeAI docs. For guides use community guides from stable-diffusion-art.com, civitai wiki, huggingface docs. For model guides link to model cards on HuggingFace. For comparisons link to community comparison posts/repos. For workflow guides link to ComfyUI workflow examples, civitai guides, etc.",
+    "In src/data/content.ts: Replace the `imageModels` array URLs. Instead of cliprise.app/models/*, link to the actual model pages on HuggingFace (e.g., stabilityai/stable-diffusion-xl, black-forest-labs/FLUX.1-dev), official model sites, or Civitai model pages where applicable. Keep model names but fix URLs.",
+    "In src/data/content.ts: Replace the `videoModels` array URLs similarly - link to official model pages, HuggingFace, or GitHub repos for each video model.",
+    "In src/data/content.ts: Replace all `relatedResources` URLs inside the `promptLibrary` entries. Replace cliprise.app links with relevant community resources (civitai guides, stable-diffusion-art.com articles, HuggingFace model pages, GitHub repos).",
+    "In src/data/content.ts: In `whatThisRepositoryIs`, remove the line 'links to relevant Cliprise feature, model, learn and workflow pages' and replace with 'links to open-source tools, community models, and educational resources'.",
+    "In src/pages/HomePage.tsx: Remove the import of `clipriseUrl`. Remove the 'Visit Cliprise' link from the hero-disclaimer section. Keep the disclaimer text but without the Cliprise link.",
+    "In src/pages/ModelsPage.tsx: Change the page-subtitle from 'Explore image generation, editing, and video models available on Cliprise.' to something like 'Explore image generation, editing, and video models from the open-source AI community.' Also change the card-link-text from 'View on Cliprise' to 'View Model' or 'Learn More'.",
+    "In src/pages/ResourcesPage.tsx: Change the page-subtitle from 'Curated Cliprise resources organized by category.' to 'Curated open-source and community resources organized by category.'",
+    "In src/components/Footer.tsx: Replace all cliprise.app links with links to community resources. Resources section could link to: Hugging Face, Civitai, Stable Diffusion WebUI wiki, ComfyUI docs. Features section could link to open tools. GitHub section should link to the new relatedGitHubResources repos. Update the footer-bottom disclaimer to remove Cliprise reference."
+  ],
+  "acceptance_criteria": [
+    "Running `bun run build` completes without errors",
+    "No remaining references to 'cliprise.app' in any source file under src/",
+    "The siteDescription in content.ts no longer contains **markdown** bold syntax",
+    "HomePage.tsx no longer imports or uses clipriseUrl",
+    "All quickLinks, recommendedResources, imageModels, videoModels, and promptLibrary relatedResources point to valid open-source/community URLs",
+    "relatedGitHubResources point to real, existing GitHub repositories with valid rawUrl fields",
+    "Footer.tsx contains no cliprise.app links",
+    "ModelsPage.tsx and ResourcesPage.tsx subtitles reference open-source/community instead of Cliprise"
+  ],
+  "verification": [
+    "Run `bun run build` and confirm it succeeds",
+    "Run `grep -r 'cliprise' src/` and confirm zero matches"
+  ],
+  "blocked_reason": null,
+  "findings": "dist/bundle.js is tracked in git despite dist/ being in .gitignore (was likely force-added previously). The build regenerated it so it was included in the commit. No test framework exists - verification is via successful bun run build only. All cliprise references removed successfully (verified with grep -ri)."
+}

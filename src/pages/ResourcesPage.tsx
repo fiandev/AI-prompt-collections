@@ -56,7 +56,7 @@ export function ResourcesPage() {
     <div className="page resources-page">
       <h1 className="page-title">Recommended Resources</h1>
       <p className="page-subtitle">
-        Curated Cliprise resources organized by category. Click sections to expand or collapse.
+        Curated open-source and community resources organized by category. Click sections to expand or collapse.
       </p>
 
       <div className="resource-sections">

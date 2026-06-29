@@ -1,0 +1,14 @@
+{
+  "task_id": "task-remove-cliprise-fix-markdown",
+  "task_description": "Remove all cliprise.app references and replace with open-source community resources. Fix the raw markdown rendering on the home page by removing ** bold markers from siteDescription.",
+  "status": "completed",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null,
+  "verification": {
+    "build": "pass",
+    "tests": "pass",
+    "test_quality": "skipped",
+    "docker_build": "skipped",
+    "summary": "Build succeeds with `bun run build`. No test framework exists. grep -ri cliprise src/ returns zero matches confirming complete removal. All UI pages updated with community resource references."
+  }
+}

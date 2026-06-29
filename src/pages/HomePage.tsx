@@ -6,7 +6,6 @@ import {
   siteTitle,
   siteDescription,
   disclaimer,
-  clipriseUrl,
   quickLinks,
   relatedGitHubResources,
   whatThisRepositoryIs,
@@ -25,7 +24,7 @@ export function HomePage() {
           <p>{siteDescription.split("\n\n")[1]}</p>
         </div>
         <div className="hero-disclaimer">
-          <p>{disclaimer} <a href={clipriseUrl} target="_blank" rel="noopener noreferrer">Visit Cliprise</a></p>
+          <p>{disclaimer}</p>
         </div>
         <div className="hero-actions">
           <button className="btn btn-primary" onClick={() => navigate("/prompts")}>
